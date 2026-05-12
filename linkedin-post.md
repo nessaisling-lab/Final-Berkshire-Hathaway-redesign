@@ -35,7 +35,7 @@ The whole project was a study in restraint as a design discipline. The hardest p
 
 Loom walkthrough: https://www.loom.com/share/9787789f4a3a453883a8af9668629ab5
 
-Source on GitHub: [link to repo]
+Source on GitHub: https://github.com/nessaisling-lab/Final-Berkshire-Hathaway-redesign
 
 #UXDesign #UIDesign #ProductDesign #Typography #Accessibility #Figma #Pursuit
 
@@ -68,7 +68,7 @@ Specificity beats generality every time. "Modernize the site" produces a fintech
 The persona forced the decisions. The decisions made the design.
 
 Loom walkthrough: https://www.loom.com/share/9787789f4a3a453883a8af9668629ab5
-Source on GitHub: [link to repo]
+Source on GitHub: https://github.com/nessaisling-lab/Final-Berkshire-Hathaway-redesign
 
 Built as the final UX/UI project of my time with @Pursuit.
 
@@ -93,7 +93,7 @@ Design philosophy: Apple's HIG synthesized with Buffett's 1996 Owner's Manual. W
 
 Loom walkthrough: https://www.loom.com/share/9787789f4a3a453883a8af9668629ab5
 
-GitHub: [link to repo]
+GitHub: https://github.com/nessaisling-lab/Final-Berkshire-Hathaway-redesign
 
 #UXDesign #ProductDesign #Figma #Accessibility #Pursuit
 
