@@ -21,3 +21,6 @@ build/
 # Local scratch
 scratch/
 *.bak
+
+# Claude Code local settings
+.claude/
