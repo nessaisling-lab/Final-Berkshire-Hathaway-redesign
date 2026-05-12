@@ -1,0 +1,354 @@
+===============================================================================
+  A RATIONALE FOR THE REDESIGN
+  Apple's Human Interface Guidelines in conversation with
+  the Owner's Manual.
+===============================================================================
+
+  Prepared for Aisling · April 2026
+  Plain-text companion to berkshire-redesign-rationale.docx (v 2.0)
+  — Companion to the principles, the comparison letter, and
+    the change log —
+
+
+===============================================================================
+  BERKSHIRE HATHAWAY INC.
+  3555 Farnam Street
+  Omaha, NE 68131
+                                    * * *
+===============================================================================
+
+                                                          April 19, 2026
+
+
+===============================================================================
+  EPIGRAPHS
+===============================================================================
+
+  "Clarity, deference, depth. Design with the user's task in mind.
+   Let the content be the hero."
+  — Apple Human Interface Guidelines, in substance
+
+  "We will tell you what we know. We will tell you plainly. We will
+   treat you as a partner, not a customer."
+  — The Owner's Manual, in substance
+
+
+===============================================================================
+  § I — THE QUESTION THIS DOCUMENT ANSWERS
+===============================================================================
+
+  This is a short intellectual piece. It sits behind the principles
+  document, behind the comparison letter, and behind the working mock,
+  and it asks one question: why synthesise Apple's Human Interface
+  Guidelines with the Owner's Manual in the first place? Either alone
+  is coherent. Either alone has produced an admired artefact. Is a
+  synthesis not, at best, a committee?
+
+  The answer, which the rest of this document defends, is that neither
+  tradition alone would have produced the right Berkshire website.
+  Apple's HIG is a design philosophy for products people buy.
+  Berkshire's readers are not customers. They are owners — actual,
+  partial owners of the business — and the tradition that addresses
+  owners directly is the Owner's Manual, not the HIG. But the Owner's
+  Manual is a document, not a site; it has nothing to say about
+  typography at 320 pixels, about a focus ring, about the colour of
+  the page at dusk. For those questions a design tradition is needed,
+  and the best available one is Apple's.
+
+  The redesign therefore inherits its stance toward the reader from
+  the Owner's Manual and inherits its stance toward the screen from
+  the HIG. Where the two disagree — and they sometimes do — the
+  Owner's Manual governs. The rest of this rationale sets out why.
+
+
+===============================================================================
+  § II — WHAT APPLE'S TRADITION BRINGS
+===============================================================================
+
+  Apple's Human Interface Guidelines are old and honest. Their core
+  claims are unglamorous and have held up for forty years. Clarity: a
+  reader should be able to see what an element is and what it does
+  without being told. Deference: the interface should recede so that
+  the content is the hero. Depth: where there is hierarchy in the
+  content, the interface should make the hierarchy legible through
+  layering, motion, and restraint. Consistency: behave the same way in
+  the same places. Direct manipulation: the thing you touch should be
+  the thing that moves.
+
+  These are not fashions. They are the accumulated judgement of a
+  design practice that has been tested against hundreds of millions of
+  ordinary readers. Ignoring them because the reader in question is a
+  shareholder would be a parochial mistake. Shareholders also have
+  eyes, thumbs, and bad Wi-Fi at airports.
+
+  What Apple's tradition does not tell you is whether the content is
+  honest, whether the voice is plain, whether the claim being
+  foregrounded is the claim that ought to be foregrounded. HIG is
+  competence. It is not conscience. For conscience one needs a
+  different tradition.
+
+
+===============================================================================
+  § III — WHAT THE OWNER'S MANUAL BRINGS
+===============================================================================
+
+  The Owner's Manual was first published in 1996 and has been refined
+  through thirty years of annual letters. Its core claims are also
+  unglamorous. Partnership: our shareholders are our partners, not our
+  audience. Candor: we will tell you bad news as plainly as good news,
+  and we will tell you the things we got wrong by name. Long-term
+  thinking: intrinsic value is the only figure that matters, and
+  intrinsic value reveals itself over decades, not quarters.
+  Frugality: we will not spend your money on theatre. Circle of
+  competence: we will describe what we understand and admit what we do
+  not.
+
+  Each of these is a posture toward the reader, not a visual style.
+  But each of them can be carried into visual form, and each has a
+  direct consequence for the website. Partnership argues against
+  ticker-tape headers and analyst-pack marketing. Candor argues for a
+  standing fraud notice on the homepage, in full, not hidden behind a
+  link. Long-term thinking argues for a sixty-year chart of book value
+  as the hero image, not a thirty-day stock tick. Frugality argues
+  against modals, newsletters, chat bubbles, cookie banners beyond
+  legal minimum, and every variety of growth-hack paraphernalia. The
+  circle of competence argues for plain-language descriptions of each
+  operating company, not marketing copy recycled from their own sites.
+
+  What the Owner's Manual does not tell you is what a focus ring
+  should look like, how to handle a 320-pixel viewport, whether to use
+  a serif or a sans for numerals, how motion should be gated under
+  prefers-reduced-motion. For those a design tradition is needed. For
+  those one returns to Apple.
+
+
+===============================================================================
+  § IV — WHERE THE TWO TRADITIONS AGREE
+===============================================================================
+
+  The interesting fact, once both traditions are on the table, is how
+  much of each is also inside the other. The agreement is larger than
+  the disagreement, and it is worth listing.
+
+  Both traditions mistrust ornament. Apple calls it interface-as-
+  noise; Buffett calls it corporate theatre. Both traditions respect
+  the reader's time. Apple wants an interface to get out of the way;
+  the Owner's Manual wants prose to carry meaning without a supporting
+  apparatus. Both traditions favour restraint. Apple: remove the
+  button that isn't needed. Berkshire: remove the sentence that isn't
+  true. Both traditions read clarity as a form of respect — the
+  refusal to obscure, whether through visual clutter or through
+  jargon. And both traditions accept that the best work will appear,
+  to a casual observer, almost uneventful.
+
+  This overlap is why a synthesis is even possible. Two traditions
+  that merely pointed in different directions could not be
+  synthesised; they could only be chosen between. These two point
+  mostly in the same direction, and a few places apart. It is the few
+  places apart that matter.
+
+
+===============================================================================
+  § V — WHERE THEY DISAGREE, AND WHICH ONE GOVERNS
+===============================================================================
+
+  Three disagreements are worth naming plainly.
+
+  First. The reader.
+    Apple's HIG is written for a user who has paid to use a product
+    and who has, in principle, infinite other choices. Respect
+    expresses itself as delight: a bouncy scroll, a considered icon,
+    an unexpected moment of craft. The Owner's Manual is written for
+    a partner who has already committed capital and who cannot, in
+    practice, have the decision undone cheaply. Respect expresses
+    itself as candor: the bad number, the mistake by name, the figure
+    that offends your critics but is nevertheless true. When the two
+    conflict — when a design pattern would delight a visitor but
+    soften a fact — the Owner's Manual wins. This is the single most
+    important decision in the synthesis, and every other decision
+    descends from it.
+
+  Second. The ornament that is ornament, and the ornament that is
+  signal.
+    Apple's tradition permits — sometimes requires — small decorative
+    moments. A custom illustration on the home page. A parallax
+    headline. A video loop of a product. These are the signals of a
+    company that cares about detail. The Owner's Manual tradition
+    distrusts them on principle: if a company is spending design
+    budget on parallax, it is not spending it on the railroad. Here
+    the redesign splits the difference honestly. Typography is
+    permitted to be careful — a variable Fraunces for display, a
+    variable Source Serif for body, optical-size axes tuned per role —
+    because typography is how prose breathes. But no photographs of
+    executives. No drone shots of headquarters. No marketing video.
+    The page's one decorative moment, the sixty-year book-value chart
+    rendered in SVG, is not decorative; it is a compressed argument
+    that would take three paragraphs to describe in words.
+
+  Third. The time horizon of the page.
+    Apple's HIG assumes a page that will be iterated many times,
+    often weekly, in response to telemetry, A/B tests, and changing
+    product needs. The Owner's Manual assumes a document that will
+    outlive its author. These are opposite assumptions about half-
+    life. The redesign sides with the Manual. Its page is built to be
+    legible in five years without a rebuild, which is why it uses a
+    typographic system rather than a component library, why it
+    declines skeleton screens and loading shimmers and "what's
+    trending" rails, and why its circadian theme shifts by the hour
+    rather than by the release cycle. A page built to be read by
+    grandchildren cannot be built the same way as a page built to
+    convert this quarter's cohort.
+
+
+===============================================================================
+  § VI — WHAT THE SYNTHESIS PRODUCES
+===============================================================================
+
+  The principles document enumerates seven pairings. Each pairing
+  takes a claim from Apple's tradition and a claim from the Owner's
+  Manual that points in the same direction from a different angle,
+  and binds them. The binding matters: neither phrasing alone is
+  quite right. The pair is more durable than either half.
+
+  i.  Clarity, drawn as a circle of competence.
+      From Apple's HIG — Make every element legible at a glance.
+      Size, weight, and hierarchy should reveal function without a
+      caption.
+      From the Owner's Manual — Describe what we understand. Admit
+      what we do not. Let the page confess its scope the way a good
+      letter does.
+
+  ii. Deference to content, rendered as partnership voice.
+      From Apple's HIG — The interface recedes so that the content is
+      the hero.
+      From the Owner's Manual — We speak to our owners as partners,
+      not as an audience. The page is the speaker's restraint, not
+      the speaker's platform.
+
+  iii. Depth, drawn as long-term thinking.
+       From Apple's HIG — Use layering and motion to show hierarchy
+       in the content.
+       From the Owner's Manual — The hierarchy we care about is
+       temporal. The site should make sixty years legible at first
+       sight, and this quarter legible only if asked.
+
+  iv. Consistency, rendered as candor.
+      From Apple's HIG — Behave the same way in the same places.
+      Patterns are promises.
+      From the Owner's Manual — Tell the truth the same way each
+      year, including the parts that are unflattering. A candor that
+      drifts is not candor.
+
+  v.  Direct manipulation, rendered as owner's access.
+      From Apple's HIG — The thing you touch is the thing that moves.
+      From the Owner's Manual — The information owners have a right
+      to — letters, filings, transfer-agent contact — is directly
+      reachable, not buried behind marketing.
+
+  vi. Restraint, drawn as frugality.
+      From Apple's HIG — Remove what is not needed. Default to less.
+      From the Owner's Manual — Do not spend the owners' money on
+      theatre. No modal, no newsletter prompt, no chat, no ticker
+      animation, no tracking beyond legal minimum.
+
+  vii. Accessibility, drawn as intrinsic value.
+       From Apple's HIG — Everyone should be able to use the page,
+       regardless of vision, motion, or input method.
+       From the Owner's Manual — The value of a page, as of a
+       business, is what it delivers to whoever uses it. A page that
+       excludes a reader excludes a partner.
+
+
+===============================================================================
+  § VII — WHAT THE SYNTHESIS DECLINES
+===============================================================================
+
+  A discipline is defined at least as much by what it refuses as by
+  what it does. The redesign refuses, as a matter of principle, a
+  short list of patterns that are individually common on modern
+  corporate sites and that would each be minor on their own. Taken
+  together they would change the character of the page, and the
+  character of the page is the thing under design. They are named
+  here so that future revisions can refuse them for the same reasons.
+
+  Newsletter-signup modals. Cookie banners beyond the legal minimum.
+  Live chat bubbles. Skeleton-screen shimmers. Marketing video. Drone
+  shots of the Omaha headquarters. Parallax hero sections. Auto-
+  playing anything. Animated stock tickers. "Trending now" rails,
+  "Most read" rails, "Related" rails, and any other pattern that asks
+  the reader to consume more rather than read the piece in front of
+  them. Third-party analytics beyond the minimum needed to keep the
+  site healthy. Social-login prompts. Push-notification permission
+  prompts. Click-bait-styled press-release headlines. Any variety of
+  growth-hack paraphernalia.
+
+  Each of these patterns has a design-team answer for why it belongs.
+  Each answer is about the business's interests in the visitor. The
+  Owner's Manual reverses the polarity: the question is what the
+  owner needs, not what the owner can be converted into. Under that
+  polarity reversal, most modern corporate-website conventions do not
+  survive.
+
+
+===============================================================================
+  § VIII — A CLOSING NOTE ON INHERITANCE
+===============================================================================
+
+  One reason to bother with a synthesis at all, rather than choosing a
+  lens and proceeding, is that both traditions are going to outlive
+  the people who hold the keys now. Apple's HIG will outlive the
+  designers who wrote it. The Owner's Manual will outlive its author.
+  A redesign built on either alone risks reading, twenty years on, as
+  a period piece. A redesign built on both is a hedge: if one
+  tradition goes stale, the other continues to carry the page.
+
+  The principles are written with that hedge in mind. They are
+  phrased so that a later editor — someone at Berkshire in 2045,
+  perhaps, or a designer at Apple in 2055 — can read them and see
+  which tradition supplied which claim, and trace the line back if
+  they need to. The companion documents — this rationale, the
+  comparison letter, the change log — are written in the same spirit.
+  They are the reasoning, preserved alongside the artefact, so that
+  later changes can be made honestly rather than blindly.
+
+  Whatever direction you choose from the four set out in the
+  comparison letter, the rationale stays the same. Respect the reader
+  as a partner. Let the prose breathe. Decline the theatre. Build for
+  the century, not the quarter. And wherever the two traditions
+  disagree, let the Owner's Manual govern, because the reader of this
+  website, uniquely among the readers of corporate websites in
+  America, is already a partner in the business and deserves to be
+  addressed as one.
+
+
+                                                     Respectfully submitted,
+
+
+                                                     {Signature}
+
+                                                     Aisling
+                                                     by post
+
+
+===============================================================================
+  COLOPHON
+===============================================================================
+
+  Set in Georgia at eleven points on a sixteen-point leading, with
+  display runs in Georgia bold. Printed on US letter. One-and-a-
+  quarter inch top and bottom margins, one-and-a-half inch side
+  margins, so the page reads at roughly sixty-five characters of
+  line-length. Colour is restricted to navy (#0D2340) for titles and
+  a warm gold (#8B6B3A) for rules and small signals. No photographs.
+  No decorative illustration. No bullets. The four documents in this
+  packet — principles, comparison letter, change log, and this
+  rationale — share the same vocabulary and are intended to read as
+  one piece of correspondence.
+
+
+                                    ¶
+
+
+===============================================================================
+  END OF DOCUMENT
+===============================================================================

@@ -1,0 +1,356 @@
+===============================================================================
+  A PROPOSAL REGARDING BERKSHIRE'S WEBSITE
+  A letter to Mr. Buffett comparing berkshirehathaway.com to the
+  redesign, and setting out four directions worth considering.
+===============================================================================
+
+  Prepared for Aisling · April 2026
+  Plain-text companion to berkshire-redesign-comparison.docx (v 1.0)
+
+
+===============================================================================
+  BERKSHIRE HATHAWAY INC.
+  3555 Farnam Street
+  Omaha, NE 68131
+                                    * * *
+===============================================================================
+
+                                                          April 19, 2026
+
+  Dear Mr. Buffett:
+
+  This letter arrives unsolicited, and I want to be straight about that
+  at the start. I am not a shareholder, a banker, or an agent for one. I
+  am a designer who has spent several evenings rereading your letters
+  and several days rebuilding your website, not because anyone asked me
+  to, but because the contrast between the two bothers me enough that I
+  thought you ought to know.
+
+  The contrast is this. What you write for shareholders is some of the
+  most careful corporate prose ever published in America. What delivers
+  that prose to the world is a webpage that has barely changed since the
+  middle of the Clinton administration. The writing assumes readers who
+  will sit with 8,700 words about partnership, mistakes, and sixty years
+  of compounding. The website assumes readers who will click a blue
+  hyperlink and download a PDF. One of those assumptions underestimates
+  the audience.
+
+  I have written this letter as a companion to a set of design
+  principles I drafted and a working mock I built. Both accompany this
+  note. The principles try to hold two things at once: a reading of
+  Apple's design philosophy and a reading of your Owner's Manual. They
+  are, as you would expect from anyone attempting a synthesis of two
+  coherent worldviews, imperfect. The mock is a single HTML page that
+  renders the letter as a letter, not a file. I will describe both
+  further down.
+
+
+===============================================================================
+  § I — WHAT I OBSERVED
+===============================================================================
+
+  Your homepage is nineteen blue hyperlinks on a white background,
+  centered, separated by asterisk rules, with a copyright line that
+  begins in 1977 and runs to the current year. There is no search, no
+  image apart from the GEICO wordmark, no form of any kind. Every
+  substantive thing on the site — the letters, the reports, the meeting
+  packet, the governance documents, the fraud notice, the statement on
+  pledged shares — lives in a PDF on a sub-page that also consists
+  mostly of blue hyperlinks. I counted approximately three hundred and
+  fifty individual linked documents across the top-level navigation.
+
+  The virtue of this design is that it is unmistakably honest about
+  what it is. Nothing on the page flatters the company. Nothing asks
+  the reader to linger. Nothing tracks, upsells, or performs. The
+  design is so austere that it reads as a kind of statement — the
+  business equivalent of a manila folder on a filing clerk's desk. For
+  a company whose chairman has written that "Wall Street likes to
+  claim that mystery is what they sell," that austerity is not
+  accidental. It is coherent.
+
+  The problem is that the prose inside the folders is not austere at
+  all. It is warm, specific, candid, and often funny. The 2024 letter
+  opens with a line that could be the opening of any great business
+  book: "In addition to the mandated data, we believe we owe you
+  additional commentary about what you own and how we think." Two pages
+  later you acknowledge that you have used the word 'mistake' or
+  'error' sixteen times in the past five letters, and that many huge
+  companies have never used either word over the same span. The letter
+  then tells the story of Pete Liegl, whose death the previous November
+  is treated with more care than most obituaries receive. None of that
+  careful writing survives well in a PDF read on a phone. Most of it
+  does not survive the click at all.
+
+  "The medium is fighting the message. The shell is austere;
+   the writing is not."
+
+  Two specific frictions strike me as worth correcting. First, the
+  reading experience is hostile to anyone who is not already seated at
+  a desk with Adobe Reader open. PDFs do not resize, do not share
+  well, do not answer to find-on-page, and do not let a reader link to
+  a particular paragraph. Second, the orientation is hostile to any
+  reader who has not already arrived knowing what they are looking
+  for. There is nothing on the homepage that tells a first-time
+  visitor what this company is, how it earns its keep, or what your
+  long argument to owners actually says. The site assumes a visitor
+  who is already a partner. Your letters assume a visitor who might
+  yet become one. These are different audiences, and the first one is
+  already well served.
+
+
+===============================================================================
+  § II — WHAT I BUILT AS A REPLY
+===============================================================================
+
+  The accompanying mock is one HTML document, 1,400 lines long,
+  renderable in any browser without a build step. I chose that
+  constraint deliberately. Heavy sites age poorly, and a site that
+  cannot be read on a ten-year-old laptop fails the owner who bought
+  Berkshire stock in 1974 and now prefers to use the machine his
+  grandson set up. The page has five surfaces: the home, the
+  shareholder letters, the operating companies, the reports archive,
+  and an about page. That is four fewer than your current homepage
+  shows, and by design.
+
+  The hero of the home surface is not a carousel. It is a single
+  sixty-year chart, drawn in SVG on a logarithmic scale, showing book
+  value per share from $19 in 1965 to $460,210 in 2025. I picked that
+  chart on purpose. It is the one image that says, without commentary,
+  what your letters spend ten thousand words saying each year. Below
+  the chart sits your most recent letter, rendered in a book serif,
+  with a drop cap on the opening salutation and an italic signature at
+  the end. It is about 680 pixels wide — the width of a printed
+  paragraph of comfortable length — and it scrolls as one continuous
+  document. It is not paginated, because your letters are not
+  paginated.
+
+  The mock carries a few features that go beyond the static-file style
+  of the current site and that I believe you would endorse on reading.
+  The palette shifts quietly with the time of day, from cool dawn
+  through warm paper through amber dusk to a reading-lamp night. A
+  reader can override this in one tap, or preview any hour with a
+  slider. Type size is adjustable by the reader (three steps),
+  persisted across visits, and proportionally applied to every element
+  on the page so that the entire document grows rather than just the
+  body text. The page works in landscape, portrait, and small-phone
+  aspect ratios without reflowing awkwardly. It honors the reader's
+  preferences for reduced motion and high contrast, and a skip-to-
+  content link is the first interactive element in the document order.
+  None of these are ornamental. They are the interface equivalents of
+  leaving a porch light on.
+
+  What I did not add is as important as what I did. There is no
+  newsletter signup, no cookie banner, no chat widget, no social-
+  sharing menu, no live stock ticker flickering in a sidebar. There is
+  nothing that tracks the reader, nothing that asks the reader for
+  anything, nothing that would not belong on the desk of someone who
+  has been reading you for forty years.
+
+
+===============================================================================
+  § III — FOUR DIRECTIONS WORTH CONSIDERING
+===============================================================================
+
+  Before settling on any particular design, I think it is worth laying
+  out the options honestly. There are at least four coherent directions
+  a redesign could take, and each honors the spirit of the current site
+  differently. I favor one of them — the second — but I would not argue
+  that the others are wrong, and I think choosing among them is a
+  decision only you and your successors should make.
+
+  A · The Manila Folder.
+    The minimum-viable redesign. Keep the homepage as a hub of links.
+    Keep the asterisk rules and the left-aligned lists. Keep the
+    directness of the language. Change two things only: make every
+    page readable on a phone, and convert the letters from PDFs to
+    HTML documents with the same plain visual character — large type,
+    wide margins, continuous prose. This is the smallest possible
+    change. It preserves the site's austere self-identification almost
+    entirely. It fixes the two friction points I named above without
+    asking readers to learn any new structure. The risk is that it
+    leaves the site feeling ambivalent: updated, but not improved in
+    any way that gives the reader more than before.
+
+  B · The Annual Report (the mock).
+    Treat the site the way your annual report is treated: as a yearly
+    object that deserves careful design. The letter is the hero; the
+    chart is the argument; four other surfaces cover the rest. The
+    year's letter loads as the home page, with last year's letter
+    linked directly below it. The IA compresses from nineteen links to
+    five. This is the direction I have built. It gives a first-time
+    visitor a coherent answer to the question "what is this company."
+    Its risk is that it is the biggest departure from what exists now,
+    and some of the character of the current site — the plainness, the
+    documentary feel — has to be preserved with intention or it will
+    be lost.
+
+  C · The Public Ledger.
+    Treat the site as the business equivalent of a municipal record.
+    The hero is the sixty-year performance table, rendered live and
+    sortable, with a log-scale chart overlay. Companies are
+    browseable with plain-language descriptions, acquisition dates,
+    and a sentence on what each one does. Letters are a searchable
+    archive, with indexes by topic (mistakes, successors, derivatives,
+    float, book value, share repurchases). The editorial quality of
+    the Annual Report direction gives way to the utility of a well-
+    built reference library. This is what a research-oriented owner
+    would probably prefer. Its risk is that it makes the site feel
+    institutional rather than personal — it loses the "letter on a
+    kitchen table" quality that the current site, for all its 1996-era
+    typography, still has.
+
+  D · The Owner's Manual.
+    Use the 1996 Owner's Manual as the actual structure of the site.
+    The home page is Principle One. Scroll, and you meet Principle
+    Two. Each section answers a question a new partner would ask:
+    "What is my relationship to this company?", "How should I think
+    about book value versus intrinsic value?", "When do you buy back
+    shares?" This direction is philosophically the closest to the
+    current site's spirit, because both sites are ultimately
+    expressions of your view that being honest with owners is a design
+    principle. Its risk is that a site organized around an onboarding
+    document may feel too didactic for the owner who has been reading
+    you since Blue Chip Stamps.
+
+  "Choosing among them is less about design than about whom the
+   website is for: the owner who already knows, the owner who does
+   not yet know, or the person who may never own a share but is
+   trying to understand."
+
+
+===============================================================================
+  § IV — WHAT I'D KEEP, REGARDLESS OF DIRECTION
+===============================================================================
+
+  In any of the four directions, I would preserve four things that the
+  current site gets right and that almost no other corporate site does.
+
+  The fraud notice.
+    A plain statement that you do not endorse investment products or
+    political candidates, placed on the homepage rather than buried in
+    a policy page, is itself a design decision. It communicates the
+    character of the enterprise in a way that a brand guideline never
+    could. I rendered it with a small section sigil and gold hairlines
+    in the mock; whatever the direction, I would keep that restraint.
+
+  The mailing address on the homepage.
+    Your site tells a visitor that if they want to reach the corporate
+    office, they must write a letter. That is not a failure of modern
+    design; it is the single most honest thing the website says. It is
+    also why this proposal arrives by post rather than by email. A
+    redesign should keep the address where it is, in the same
+    typographic weight, for the same reason.
+
+  The ordered plainness.
+    No hero video. No floating chat bubble. No newsletter modal. No
+    telemetry. The current site is an unusually restrained document in
+    an industry of unrestrained documents. Every redesign direction I
+    have outlined above assumes that restraint is preserved. A site
+    that keeps the letters but adds the chat bubble is worse than the
+    current site.
+
+  The copyright line that begins in 1977.
+    I would keep it because it tells the reader that this company has
+    been talking to them in more or less the same voice for forty-nine
+    years, and that consistency is itself a position. The small mark
+    at the bottom of the page — © 1977–2026 — does as much signaling
+    work as the nineteen links above it.
+
+
+===============================================================================
+  § V — WHAT I MAY HAVE WRONG
+===============================================================================
+
+  The principles I have tried to design against call for candor, so I
+  should apply it here. Five questions have stayed with me through this
+  work, and I have not fully answered any of them.
+
+  First, whether I am confusing my aesthetic preferences with your
+  interests. A designer's instinct is to believe that better typography
+  serves the reader. It may instead serve the designer. The current
+  site has survived for decades not because no one has proposed a
+  redesign but because, I suspect, many proposals have been considered
+  and declined. I do not know what reasoning led to the declinations,
+  and it is likely that my proposal runs into the same reasoning.
+
+  Second, whether the current site's obsolescence is a feature rather
+  than a bug. The austerity communicates something a polished site
+  cannot: that the company does not believe it needs to win the reader
+  with design. A redesign that is too well made may undercut that
+  message. The Manila Folder direction tries to respect this concern;
+  the Annual Report direction tries to manage it; the others may not.
+
+  Third, whether one HTML mock is a fair stand-in for a full site. The
+  full site has roughly three hundred and fifty linked documents. I
+  have redesigned five surfaces. It is easier to make five things
+  elegant than three hundred and fifty. I am aware that my mock
+  benefits from its size in ways that a real redesign would not.
+
+  Fourth, whether reducing nineteen links to five loses information
+  your current site intends to carry. Each of those links exists for a
+  reason; several of them exist because the SEC or Nebraska law
+  effectively requires their presence. The reduced IA in my mock hides
+  some of those behind less visible routes. That may be a mistake.
+
+  Fifth, whether the right redesign is no redesign at all — whether
+  the best thing I could have done was to leave the website alone and
+  instead recommend that each year's letter be published as a well-
+  typeset HTML document next to the PDF, and leave everything else
+  untouched. I think about this often. It is the Manila Folder
+  direction taken to its smallest possible form, and it may be the
+  most Buffett-shaped answer to the question.
+
+
+===============================================================================
+  § VI — A NOTE ON READING THE MOCK
+===============================================================================
+
+  If the mock is examined, three things are worth noting. The reading
+  surfaces scroll rather than paginate, because your letters are
+  continuous prose and pagination would interrupt them. The palette
+  shifts with the time of day because your writing is frequently read
+  in the evening and I wanted the page to acknowledge that. The
+  typeface is Fraunces for display and Source Serif for body — both
+  are freely licensed, both have roots in American editorial
+  traditions, and both read well at the sizes I have set. The overall
+  visual character borrows from good editorial writing rather than
+  from technology marketing, because I think your prose belongs in the
+  first family and not the second.
+
+
+===============================================================================
+  § VII — IN CLOSING
+===============================================================================
+
+  If any of what I have written here is worth considering, I would be
+  grateful to hear so in whatever manner is most convenient. A reply
+  by post is the format I have tried to honor here, and one I would
+  welcome. If the answer is that the current site suits the company
+  and will remain, that is an answer I will respect; I have enjoyed
+  the work either way.
+
+  Please accept my thanks for the letters, which got me reading about
+  businesses in the first place and which I now read to my nephew
+  because I would like him to learn how a thoughtful person writes to
+  the people he works for. Whatever becomes of this proposal, that
+  habit is not going anywhere.
+
+
+                                                     Respectfully,
+
+
+                                                     _____________________
+
+                                                     {Signature}
+
+
+  Enclosures: Principles (a companion document); Design Mock (URL,
+  printed on separate sheet); Change Log.
+
+
+                                    ¶
+
+
+===============================================================================
+  END OF DOCUMENT
+===============================================================================

@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="Berkshire Hathaway — sixty years of compounding, in plain sight." />
+<meta name="theme-color" content="#faf7f0" />
+<title>Berkshire Hathaway</title>
+
+<!-- Performance: preconnect to font host -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fraunces: variable display serif. Source Serif 4: body serif. Inter: numerics only. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@500;600&display=swap">
+
+<style>
+  /* =====================================================
+     ROOT + CIRCADIAN THEMING
+     The palette rotates with the hour. Dawn is cool and crisp,
+     day is warm paper, dusk goes cream-amber, night is a reading
+     lamp on deep charcoal. Manual override flips to that mode.
+     ===================================================== */
+  :root {
+    color-scheme: light;
+    /* Typographic */
+    --ff-display: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+    --ff-body: 'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif;
+    --ff-numerics: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    --fs-base: 1rem;
+    --measure: 68ch;  /* book-column reading measure */
+    --space: 1.5rem;
+
+    /* Day default (warm paper) */
+    --bg: #faf7f0;
+    --bg-2: #f2ede1;        /* subtle paper-tonal surface */
+    --ink: #1a1612;
+    --ink-soft: #5c554a;
+    --ink-faint: #8a8272;
+    --rule: #d4cdb8;        /* hairline */
+    --rule-strong: #1a1612;
+    --accent: #0d2340;
+    --accent-2: #8b6b3a;    /* gold leaf */
+    --warn: #a8531a;
+  }
+
+  /* --- Circadian variants, keyed by data attribute --- */
+  html[data-time="dawn"] {
+    --bg: #f6f4ef;
+    --bg-2: #ece9df;
+    --ink: #1a1a1c;
+    --ink-soft: #5a5a60;
+    --rule: #c9c5b8;
+    --accent: #1e3a5f;
+    --accent-2: #7a6842;
+  }
+  html[data-time="day"] {
+    /* default vars above */
+  }
+  html[data-time="dusk"] {
+    --bg: #f5ebda;
+    --bg-2: #ebe0c9;
+    --ink: #2a1f15;
+    --ink-soft: #6b5542;
+    --rule: #c9b998;
+    --accent: #5a3a2a;
+    --accent-2: #8b3a1a;
+  }
+  html[data-time="night"] {
+    color-scheme: dark;
+    --bg: #14110c;
+    --bg-2: #1d1a14;
+    --ink: #e8dfc8;
+    --ink-soft: #a89f88;
+    --ink-faint: #6b6352;
+    --rule: #2e2a22;
+    --rule-strong: #e8dfc8;
+    --accent: #c9a86a;
+    --accent-2: #d4a86a;
+    --warn: #e09a4a;
+  }
+
+  /* --- Font-size preference (A- A A+)
+     Applied at <html> so every `rem` in the page scales proportionally.
+     Respects the user's browser default (100% baseline). --- */
+  html[data-fs="s"] { font-size: 87.5%;  --fs-base: 0.875rem; }
+  html[data-fs="m"] { font-size: 100%;   --fs-base: 1rem; }
+  html[data-fs="l"] { font-size: 118.75%; --fs-base: 1.1875rem; }
+
+  /* =====================================================
+     RESET + BASE TYPOGRAPHY
+     ===================================================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--ff-body);
+    font-size: calc(var(--fs-base) * 1.0625);
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "onum" 1; /* oldstyle numerals for body */
+    transition: background-color .4s ease, color .4s ease;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Accessibility: reduced motion + higher contrast */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --ink-soft: var(--ink); --rule: var(--ink); }
+  }
+
+  /* Visible focus — always on keyboard, never obtrusive on mouse */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Skip link — the first stop for keyboard users */
+  .skip-link {
+    position: absolute; top: -100px; left: 1rem;
+    padding: .75rem 1.25rem; background: var(--ink); color: var(--bg);
+    z-index: 100; font-family: var(--ff-numerics); font-size: .875rem; font-weight: 500;
+    transition: top .2s ease;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* =====================================================
+     LAYOUT PRIMITIVES
+     ===================================================== */
+  .container { max-width: 1240px; margin: 0 auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+  .measure   { max-width: var(--measure); }
+  .rule      { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  .rule-strong { border-top: 1px solid var(--rule-strong); }
+  .eyebrow {
+    font-family: var(--ff-body); font-size: .78rem;
+    text-transform: uppercase; letter-spacing: .18em;
+    color: var(--accent-2); font-style: italic;
+    font-weight: 500;
+  }
+
+  /* =====================================================
+     NAV — a masthead, not a header
+     ===================================================== */
+  .masthead {
+    padding-top: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 30;
+    transition: background-color .4s ease, border-color .4s ease;
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+  }
+  .masthead-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 2rem;
+  }
+  .wordmark {
+    font-family: var(--ff-display);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 500; letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 24;
+  }
+  .wordmark .rule-above { display: block; height: 1px; background: var(--rule-strong); margin-bottom: .5rem; width: 2rem; }
+  .wordmark small {
+    display: block; font-family: var(--ff-body); font-style: italic;
+    font-size: .75rem; color: var(--ink-soft); letter-spacing: 0;
+    margin-top: .1rem; font-weight: 400;
+  }
+  .nav-list {
+    list-style: none; display: flex; gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: baseline;
+  }
+  .nav-list a {
+    font-family: var(--ff-body);
+    font-size: .95rem;
+    color: var(--ink-soft);
+    padding: .25rem 0;
+    border-bottom: 1px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .nav-list a:hover, .nav-list a[aria-current="page"] {
+    color: var(--ink); border-bottom-color: var(--accent-2);
+  }
+
+  /* Controls strip — font size + circadian override */
+  .controls {
+    display: flex; gap: 1.25rem; align-items: center;
+    font-family: var(--ff-numerics); font-size: .8rem;
+    padding: .5rem 0;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-2);
+    transition: background-color .4s ease;
+  }
+  .controls-inner { display: flex; gap: 1.5rem; justify-content: flex-end; align-items: center; }
+  .ctrl-group { display: flex; gap: .5rem; align-items: center; }
+  .ctrl-label {
+    font-size: .7rem; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--ink-faint);
+  }
+  .ctrl-btn {
+    padding: .2rem .55rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-soft);
+    font-family: var(--ff-numerics);
+    font-size: .78rem;
+    transition: all .15s ease;
+  }
+  .ctrl-btn:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .ctrl-btn[aria-pressed="true"] {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  .ctrl-btn.fs-s { font-size: .7rem; }
+  .ctrl-btn.fs-l { font-size: .9rem; }
+  #modeIndicator {
+    font-style: italic; font-family: var(--ff-body);
+    color: var(--ink-soft); font-size: .78rem;
+  }
+
+  /* ---- Time scrubber (circadian preview) ---- */
+  .ctrl-scrub { min-width: 0; }
+  #timeScrub {
+    -webkit-appearance: none; appearance: none;
+    width: 140px; height: 4px;
+    background: linear-gradient(
+      to right,
+      #1e3a5f 0%,  /* dawn  (5) */
+      #d4b888 18%, /* day   (8) */
+      #d4b888 70%, /* day   (17) */
+      #8a5a3a 83%, /* dusk  (20) */
+      #14110c 100% /* night (24) */
+    );
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  #timeScrub::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--ink);
+    cursor: grab;
+    box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  #timeScrub::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--ink);
+    cursor: grab;
+  }
+  #timeScrub::-webkit-slider-thumb:active { cursor: grabbing; }
+  #timeScrub:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .ctrl-readout {
+    font-family: var(--ff-numerics);
+    font-size: .72rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+    min-width: 11ch;
+  }
+  @media (max-width: 900px) {
+    .ctrl-scrub { display: none; } /* hide slider on small screens; buttons still work */
+  }
+
+  /* Hamburger (mobile) */
+  .menu-btn { display: none; }
+  @media (max-width: 780px) {
+    .masthead-inner { grid-template-columns: 1fr auto; }
+    .nav-list { display: none; }
+    .nav-list.open {
+      display: flex; flex-direction: column; gap: 1rem;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg);
+      padding: 1.25rem clamp(1rem, 3vw, 2rem);
+      border-bottom: 1px solid var(--rule);
+    }
+    .menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px;
+      border: 1px solid var(--rule); border-radius: 2px;
+    }
+  }
+
+  /* =====================================================
+     PAGE SYSTEM
+     ===================================================== */
+  .page { display: none; }
+  .page.active { display: block; animation: enter .4s ease; }
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =====================================================
+     HERO — time as the hero principle
+     A sixty-year chart of book value per share.
+     ===================================================== */
+  .hero {
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2.25rem, 6vw, 4.75rem);
+    font-weight: 500; letter-spacing: -0.025em;
+    line-height: 1.02;
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 400; color: var(--accent-2);
+  }
+  .hero-lede {
+    font-family: var(--ff-body);
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    line-height: 1.5;
+    max-width: 52ch;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Chart container */
+  .chart-wrap {
+    margin-top: 2.5rem;
+    padding: 2rem 0 0.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .chart-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .chart-head h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    font-weight: 500; letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 48;
+  }
+  .chart-head .gloss {
+    font-family: var(--ff-body);
+    font-style: italic; color: var(--ink-soft);
+    font-size: .9rem;
+    max-width: 48ch;
+  }
+  .chart-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .chart-stat .label {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .8rem; color: var(--ink-soft);
+  }
+  .chart-stat .value {
+    font-family: var(--ff-display);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 500; letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    margin-top: .25rem;
+    font-variation-settings: "opsz" 36;
+  }
+  .chart-stat .gloss {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .75rem; color: var(--ink-faint);
+    margin-top: .1rem;
+    line-height: 1.3;
+  }
+
+  #bvChart {
+    width: 100%; height: auto; display: block;
+    max-height: 400px;
+  }
+  .chart-caption {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .78rem; color: var(--ink-faint);
+    margin-top: .75rem; text-align: right;
+  }
+
+  /* =====================================================
+     LETTER — treated as a letter
+     ===================================================== */
+  .letter {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: var(--bg-2);
+    transition: background-color .4s ease;
+  }
+  .letter-inner {
+    max-width: 680px;   /* a column of type, roughly New Yorker width */
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2rem);
+  }
+  .letter-meta {
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: 2rem;
+    font-family: var(--ff-body);
+    font-size: .9rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .letter h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 500; letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    font-variation-settings: "opsz" 72;
+  }
+  .letter .salutation {
+    font-family: var(--ff-body);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+  .letter p {
+    font-family: var(--ff-body);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  /* Drop cap on the first real paragraph */
+  .letter .first-p::first-letter {
+    font-family: var(--ff-display);
+    font-size: 4em;
+    float: left;
+    line-height: .85;
+    margin: 0.1em 0.12em 0 0;
+    font-weight: 500;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144;
+  }
+  .letter .signature {
+    margin-top: 2.5rem;
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-variation-settings: "opsz" 72;
+  }
+  .letter .sig-name {
+    font-family: var(--ff-body); font-style: normal;
+    font-size: .9rem; color: var(--ink-soft);
+    margin-top: .25rem;
+  }
+  .letter .cta-line {
+    margin-top: 2.5rem; padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .9rem; color: var(--ink-soft);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .letter .cta-line a { border-bottom: 1px solid var(--accent-2); color: var(--ink); }
+
+  /* =====================================================
+     SECTIONS (news, companies preview, ticker)
+     ===================================================== */
+  .section {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500; letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: .5rem;
+    font-variation-settings: "opsz" 72;
+  }
+  .section-intro {
+    font-family: var(--ff-body); font-style: italic;
+    color: var(--ink-soft); font-size: 1rem;
+    max-width: 52ch; margin-bottom: 2.5rem;
+  }
+
+  /* News items — "why it matters" gloss */
+  .news-list { border-top: 1px solid var(--rule-strong); }
+  .news-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+  }
+  .news-item .date {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .85rem; color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .news-item h3 {
+    font-family: var(--ff-display);
+    font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em;
+    line-height: 1.3; margin-bottom: .25rem;
+    font-variation-settings: "opsz" 36;
+  }
+  .news-item .why {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .95rem; color: var(--ink-soft);
+    margin-top: .25rem;
+  }
+  .news-item .why::before { content: "Why it matters. "; color: var(--accent-2); font-style: normal; font-weight: 500; letter-spacing: .04em; font-size: .72rem; text-transform: uppercase; }
+
+  /* Companies — like a printed financial page listing */
+  .companies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .company {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    padding-right: 2rem;
+  }
+  .company h3 {
+    font-family: var(--ff-display);
+    font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em;
+    margin-bottom: .15rem;
+    font-variation-settings: "opsz" 36;
+  }
+  .company .sector {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .8rem; color: var(--ink-soft);
+    margin-bottom: .5rem;
+  }
+  .company p {
+    font-family: var(--ff-body);
+    font-size: .9rem; color: var(--ink);
+    line-height: 1.5;
+  }
+  .company .since {
+    font-family: var(--ff-numerics);
+    font-variant-numeric: tabular-nums;
+    font-size: .78rem; color: var(--ink-faint);
+    margin-top: .35rem; letter-spacing: .02em;
+  }
+
+  /* Ticker footer row — understated */
+  .ticker-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--ff-numerics);
+    font-variant-numeric: tabular-nums;
+  }
+  .ticker-row .t-label {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .75rem; color: var(--ink-soft);
+  }
+  .ticker-row .t-value {
+    font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em;
+    margin-top: .15rem;
+  }
+
+  /* Fraud warning — calm, persistent, not alarming */
+  .fraud-notice {
+    padding: 1rem 0 1.25rem;
+    border-top: 1px solid var(--accent-2);
+    border-bottom: 1px solid var(--accent-2);
+    margin: 2rem 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    font-family: var(--ff-body);
+  }
+  .fraud-notice .sigil {
+    font-family: var(--ff-display); font-style: italic;
+    font-size: 1.5rem; color: var(--warn);
+  }
+  .fraud-notice p {
+    font-size: .85rem; color: var(--ink);
+  }
+  .fraud-notice p strong { font-weight: 600; font-style: italic; }
+  .fraud-notice a { border-bottom: 1px solid var(--accent-2); font-size: .85rem; color: var(--ink); font-style: italic; }
+
+  /* =====================================================
+     SUBPAGES
+     ===================================================== */
+  .subpage-head {
+    padding: clamp(3rem, 6vw, 4.5rem) 0 1.5rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .subpage-head h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 500; letter-spacing: -0.02em;
+    line-height: 1.05;
+    max-width: 22ch;
+    margin-bottom: 1rem;
+    font-variation-settings: "opsz" 120;
+  }
+  .subpage-head p {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: 1.05rem; color: var(--ink-soft);
+    max-width: 60ch;
+  }
+
+  /* Owner's manual principles */
+  .principles-list { padding: 2rem 0; }
+  .principles-list .principle {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+  }
+  .principles-list .num {
+    font-family: var(--ff-display); font-style: italic;
+    font-size: 2.5rem; font-weight: 400; color: var(--accent-2);
+    line-height: 1;
+    font-variation-settings: "opsz" 72;
+  }
+  .principles-list h3 {
+    font-family: var(--ff-display);
+    font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em;
+    margin-bottom: .5rem;
+    font-variation-settings: "opsz" 48;
+  }
+  .principles-list p {
+    font-family: var(--ff-body);
+    font-size: 1rem; line-height: 1.55; color: var(--ink);
+    max-width: 58ch;
+  }
+
+  /* Reports table — like printed financial pages */
+  .reports-table {
+    width: 100%; border-collapse: collapse;
+    font-family: var(--ff-body);
+    font-variant-numeric: tabular-nums;
+    margin: 1.5rem 0;
+  }
+  .reports-table thead th {
+    text-align: left;
+    font-family: var(--ff-body); font-style: italic; font-weight: 500;
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .1em;
+    padding: 1rem 1rem 1rem 0;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .reports-table tbody td {
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+  }
+  .reports-table tbody tr { cursor: pointer; transition: background .2s ease; }
+  .reports-table tbody tr:hover { background: var(--bg-2); }
+  .reports-table .year { font-family: var(--ff-display); font-size: 1rem; width: 7rem; }
+  .reports-table .title { font-size: 1rem; }
+  .reports-table .filed { color: var(--ink-soft); font-size: .88rem; font-style: italic; }
+  .reports-table .action { text-align: right; color: var(--accent); font-size: .88rem; font-style: italic; }
+  @media (max-width: 640px) {
+    .reports-table .filed, .reports-table th:nth-child(3) { display: none; }
+  }
+
+  /* =====================================================
+     FOOTER
+     ===================================================== */
+  footer.site-foot {
+    margin-top: 3rem;
+    padding: 3rem 0 2rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr);
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .foot-brand .wordmark { font-size: 1.25rem; margin-bottom: .75rem; }
+  .foot-brand p {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .85rem; color: var(--ink-soft);
+    max-width: 30ch; line-height: 1.5;
+    margin-top: 1rem;
+  }
+  /* Postal address — rendered as it would appear on an envelope.
+     Signals that correspondence channel is mail, not a form. */
+  address.postal {
+    display: flex; flex-direction: column; gap: .15rem;
+    font-style: normal;
+    padding: .75rem 1rem;
+    border-left: 2px solid var(--accent-2);
+    background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+    max-width: 28ch;
+  }
+  address.postal .postal-label {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .72rem; letter-spacing: .06em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+  }
+  address.postal .postal-line {
+    font-family: var(--ff-body);
+    font-size: .88rem; color: var(--ink);
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .foot-col h4 {
+    font-family: var(--ff-body); font-weight: 600;
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .1em;
+    margin-bottom: .75rem; color: var(--ink);
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col li {
+    font-family: var(--ff-body); font-size: .88rem;
+    padding: .3rem 0; color: var(--ink-soft);
+    cursor: pointer; transition: color .15s ease;
+  }
+  .foot-col li:hover { color: var(--ink); }
+  .foot-legal {
+    margin-top: 1.5rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .78rem; color: var(--ink-faint);
+  }
+
+  /* =====================================================
+     RESPONSIVE: mobile + landscape
+     ===================================================== */
+  @media (max-width: 900px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .chart-head { flex-direction: column; gap: .5rem; }
+    .news-item { grid-template-columns: 1fr; gap: .25rem; }
+    .news-item .date { order: -1; }
+  }
+  @media (max-width: 640px) {
+    .foot-grid { grid-template-columns: 1fr; }
+    .letter-meta { grid-template-columns: 1fr; gap: .25rem; }
+    .controls { padding: .4rem 0; }
+    .controls-inner { gap: 1rem; }
+    .ctrl-label { display: none; }
+    .principles-list .principle { grid-template-columns: 1fr; gap: .25rem; }
+    .principles-list .num { font-size: 2rem; }
+    .fraud-notice { grid-template-columns: 1fr; gap: .5rem; }
+    .hero h1 { max-width: none; }
+  }
+  /* Landscape on short viewports — often phones turned sideways */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .hero { padding-block: 2rem; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    .letter { padding-block: 2.5rem; }
+    .masthead { position: static; } /* let sticky nav step back so content has room */
+  }
+
+  /* =====================================================
+     CONTENT-VISIBILITY HINT for perf
+     ===================================================== */
+  .section, footer.site-foot { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+
+  /* =====================================================
+     HOW THIS SITE WORKS — editor's note on the Owner's
+     Manual page, naming the four reader-facing features.
+     Same restraint as the fraud notice: thin gold rule,
+     italic lead, no bullets.
+     ===================================================== */
+  .site-note {
+    margin: 3rem 0 1rem;
+    padding: 1.5rem 1.75rem;
+    border-top: 1px solid var(--accent-2);
+    border-bottom: 1px solid var(--accent-2);
+    background: color-mix(in srgb, var(--bg-2) 50%, transparent);
+    max-width: 38rem;
+  }
+  .site-note .site-note-label {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .78rem; letter-spacing: .08em;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .site-note h3 {
+    font-family: var(--ff-display);
+    font-size: 1.25rem; font-weight: 500;
+    color: var(--ink); margin: 0 0 .6rem;
+    letter-spacing: -.005em;
+  }
+  .site-note p {
+    font-family: var(--ff-body);
+    font-size: .95rem; line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0 0 .6rem;
+  }
+  .site-note p:last-child { margin-bottom: 0; }
+  .site-note em { font-style: italic; color: var(--ink); }
+
+  /* =====================================================
+     ANNOTATED LETTER
+     A scholarly-edition treatment: the letter is the main
+     column, annotations live in a margin column on wide
+     screens, collapse to disclosures below each paragraph
+     on narrow screens. Keyboard-navigable. Toggleable.
+     ===================================================== */
+  .annotated-letter {
+    padding: 3rem 0 4rem;
+  }
+  .al-head {
+    max-width: 65ch;
+    margin: 0 auto 2rem;
+  }
+  .al-eyebrow {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .85rem; color: var(--ink-soft);
+    letter-spacing: .04em;
+  }
+  .al-head h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500; letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--ink);
+    margin: .5rem 0 1rem;
+    font-variation-settings: "opsz" 96;
+  }
+  .al-lede {
+    font-family: var(--ff-body);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+  /* Toolbar above the letter */
+  .al-toolbar {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    padding: .75rem 0;
+    margin: 1.5rem 0 2rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .al-toolbar-label {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .78rem; color: var(--ink-faint);
+    margin-right: auto;
+  }
+  .al-toggle {
+    padding: .35rem .85rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-family: var(--ff-numerics);
+    font-size: .78rem;
+    color: var(--ink-soft);
+    background: var(--bg);
+    transition: all .15s ease;
+  }
+  .al-toggle:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .al-toggle[aria-pressed="true"] {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  .al-toggle .al-toggle-off { display: none; }
+  .al-toggle[aria-pressed="false"] .al-toggle-on { display: none; }
+  .al-toggle[aria-pressed="false"] .al-toggle-off { display: inline; }
+
+  /* Letter grid: body column + annotation column (wide screens) */
+  .al-grid {
+    max-width: 108ch;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 65ch) minmax(0, 36ch);
+    column-gap: 3rem;
+  }
+  .al-body {
+    font-family: var(--ff-body);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink);
+    grid-column: 1;
+  }
+  .al-body p {
+    margin-bottom: 1.25rem;
+  }
+  .al-body .salutation {
+    font-family: var(--ff-body);
+    font-size: .95rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 1.5rem;
+  }
+  .al-body .first-p::first-letter {
+    font-family: var(--ff-display);
+    font-size: 4em;
+    line-height: .85;
+    float: left;
+    padding: .05em .12em 0 0;
+    font-weight: 500;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144;
+  }
+  .al-body .signature {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--ink);
+    margin-top: 2rem;
+    font-variation-settings: "opsz" 96, "wght" 400;
+  }
+  .al-body .sig-name {
+    font-family: var(--ff-body); font-style: normal;
+    font-size: .92rem; color: var(--ink-soft);
+    margin-top: .25rem;
+  }
+
+  /* Annotation markers — inline in text */
+  .al-mark {
+    background: linear-gradient(transparent 72%, color-mix(in srgb, var(--accent-2) 22%, transparent) 72%, color-mix(in srgb, var(--accent-2) 22%, transparent) 92%, transparent 92%);
+    padding: 0 .15em;
+    border-radius: 1px;
+    cursor: help;
+    transition: background .2s ease;
+    position: relative;
+  }
+  .al-mark:hover, .al-mark.is-active {
+    background: color-mix(in srgb, var(--accent-2) 28%, transparent);
+  }
+  .al-mark:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+  .al-mark sup {
+    color: var(--accent-2);
+    font-weight: 600;
+    font-family: var(--ff-numerics);
+    font-size: .72em;
+    margin-left: .1em;
+    vertical-align: super;
+    line-height: 0;
+  }
+
+  /* Annotations column — wide screens only */
+  .al-notes {
+    grid-column: 2;
+    position: relative;
+  }
+  .al-note {
+    font-family: var(--ff-body);
+    font-size: .88rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--rule);
+    padding: .6rem 0 .6rem 1rem;
+    margin-bottom: 1.5rem;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .al-note.is-active {
+    border-left-color: var(--accent-2);
+    background: color-mix(in srgb, var(--accent-2) 6%, transparent);
+    border-left-width: 3px;
+  }
+  .al-note-num {
+    font-family: var(--ff-numerics);
+    font-weight: 600;
+    color: var(--accent-2);
+    font-size: .78rem;
+    letter-spacing: .04em;
+    display: inline-block;
+    margin-right: .4rem;
+  }
+  .al-note p {
+    display: inline;
+    margin: 0;
+  }
+
+  /* Inline mini-table — used inside the letter */
+  .al-inset-table {
+    font-family: var(--ff-numerics);
+    font-variant-numeric: tabular-nums;
+    font-size: .9rem;
+    margin: 1.5rem 0;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .al-inset-table caption {
+    font-family: var(--ff-body); font-style: italic;
+    font-size: .85rem; color: var(--ink-soft);
+    text-align: left;
+    padding-bottom: .5rem;
+    caption-side: top;
+  }
+  .al-inset-table thead th {
+    text-align: right;
+    font-family: var(--ff-body); font-style: italic; font-weight: 500;
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--ink-faint);
+    padding: .5rem .75rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .al-inset-table thead th:first-child { text-align: left; }
+  .al-inset-table tbody td {
+    padding: .4rem .75rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+  }
+  .al-inset-table tbody td:first-child {
+    text-align: left;
+    font-family: var(--ff-body);
+    color: var(--ink);
+  }
+  .al-inset-table tbody tr:last-child td { border-bottom: 2px solid var(--rule-strong); }
+
+  /* Postscript — correspondence note */
+  .al-postscript {
+    grid-column: 1 / -1;
+    max-width: 65ch;
+    margin: 3rem auto 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    font-family: var(--ff-body);
+    font-style: italic;
+    font-size: .88rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .al-postscript .ps-label {
+    font-weight: 600;
+    font-style: normal;
+    color: var(--ink);
+    margin-right: .35rem;
+  }
+
+  /* Footer nav at bottom of annotated letter */
+  .al-footnav {
+    grid-column: 1 / -1;
+    max-width: 65ch;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: var(--ff-body);
+    font-size: .9rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .al-footnav a { color: var(--ink); border-bottom: 1px solid var(--accent-2); font-style: normal; }
+
+  /* ---- Annotations off mode ---- */
+  .annotated-letter[data-annotations="off"] .al-notes { display: none; }
+  .annotated-letter[data-annotations="off"] .al-grid { grid-template-columns: minmax(0, 65ch); justify-content: center; }
+  .annotated-letter[data-annotations="off"] .al-mark sup { display: none; }
+  .annotated-letter[data-annotations="off"] .al-mark {
+    background: none;
+    cursor: text;
+    padding: 0;
+  }
+
+  /* Narrow screens: annotations collapse under their paragraph */
+  @media (max-width: 1100px) {
+    .al-grid { grid-template-columns: minmax(0, 65ch); justify-content: center; }
+    .al-notes {
+      display: contents; /* allow notes to flow between body chunks via JS re-placement */
+    }
+    /* On narrow screens, notes are moved by JS to sit directly after
+       their related paragraphs, and collapsed until tapped. */
+    .al-note {
+      display: none;
+      margin: -.5rem 0 1.25rem;
+      border-left: 3px solid var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 6%, transparent);
+      padding: .75rem 1rem;
+      font-size: .85rem;
+    }
+    .al-note.is-active { display: block; }
+    .al-mark { cursor: pointer; }
+    .al-mark::after {
+      content: "";
+      display: inline-block;
+      width: 0; height: 0;
+      margin-left: .15em;
+      border: 3px solid transparent;
+      border-top-color: var(--accent-2);
+      vertical-align: middle;
+    }
+  }
+  @media (max-width: 640px) {
+    .al-body { font-size: 1rem; }
+  }
+
+  /* ---- Screen / print visibility helpers ---- */
+  .print-only { display: none; }
+  @media print { .print-only { display: inline; } .screen-only { display: none !important; } }
+
+  /* ====================================================================
+     PRINT STYLESHEET — Annotated Letter
+     Intent: when a reader prints this page, what comes out of the machine
+     should read as a single piece of correspondence. The marginalia fall
+     to the back as numbered editor's notes; everything else the screen
+     uses to orient the reader (masthead, controls, toolbars, footers)
+     simply is not there.
+     ==================================================================== */
+  @media print {
+    @page {
+      size: letter;
+      margin: 1.5in;
+    }
+    @page :first {
+      margin-top: 1.5in;
+    }
+
+    /* Baseline: black ink on white paper, Georgia 12/16, no shadow, no tint. */
+    html, body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    body {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 12pt !important;
+      line-height: 1.45 !important;
+    }
+
+    /* Hide every piece of screen furniture. */
+    .controls,
+    .masthead,
+    .site-foot,
+    .al-footnav,
+    .al-toolbar,
+    .skip-link,
+    .menu-btn,
+    #menuBtn,
+    .nav-list,
+    .toolbar,
+    .screen-only,
+    [data-print="hide"] {
+      display: none !important;
+    }
+
+    /* Hide every page except the annotated letter. */
+    main > .page { display: none !important; }
+    main > #letter-annotated { display: block !important; }
+
+    /* Drop any container max-widths and paddings — @page owns the margin now. */
+    #letter-annotated,
+    #letter-annotated .container,
+    #letter-annotated .al-grid,
+    #letter-annotated .subpage-head {
+      max-width: none !important;
+      width: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: none !important;
+      box-shadow: none !important;
+    }
+    #letter-annotated { padding: 0 !important; margin: 0 !important; }
+    html, body { margin: 0 !important; padding: 0 !important; }
+    main { margin: 0 !important; padding: 0 !important; }
+
+    /* Header block: quiet, typographic, no eyebrow tint. */
+    .subpage-head { padding-bottom: .5rem !important; }
+    .subpage-head .eyebrow {
+      color: #000 !important;
+      background: none !important;
+      letter-spacing: .12em;
+      font-size: 9pt !important;
+      margin-bottom: .5rem !important;
+    }
+    .subpage-head h1 {
+      color: #000 !important;
+      font-size: 22pt !important;
+      line-height: 1.15 !important;
+      margin: 0 0 .5rem 0 !important;
+    }
+    .letter-meta {
+      color: #000 !important;
+      font-size: 10.5pt !important;
+      margin-bottom: 1.25rem !important;
+    }
+
+    /* Collapse the grid: single column, full width. */
+    .al-grid {
+      display: block !important;
+      grid-template-columns: none !important;
+      gap: 0 !important;
+    }
+    .al-body {
+      max-width: none !important;
+      font-size: 12pt !important;
+      line-height: 1.45 !important;
+      color: #000 !important;
+    }
+    .al-body p {
+      orphans: 3;
+      widows: 3;
+      margin: 0 0 .9em 0 !important;
+    }
+    .al-body .salutation {
+      font-style: italic;
+      margin-bottom: 1rem !important;
+    }
+    .al-body .first-p::first-letter {
+      /* No drop cap in print — too performative for correspondence. */
+      font-size: inherit !important;
+      float: none !important;
+      margin: 0 !important;
+      line-height: inherit !important;
+      color: inherit !important;
+    }
+
+    /* Marks: strip the gold highlight. Keep the superscript numeral as the
+       only signal that there is a note at the back. */
+    .al-mark {
+      background: none !important;
+      color: #000 !important;
+      padding: 0 !important;
+      cursor: text !important;
+      border: 0 !important;
+    }
+    .al-mark sup {
+      color: #000 !important;
+      font-size: 65% !important;
+      vertical-align: super;
+      line-height: 0;
+    }
+    .al-mark::after { content: "" !important; display: none !important; }
+
+    /* Inline milestone table — keep, but quiet. All Georgia, no sans. */
+    .al-inset-table,
+    .al-inset-table caption,
+    .al-inset-table figcaption,
+    .al-inset-table table,
+    .al-inset-table thead th,
+    .al-inset-table tbody td,
+    .al-inset-table tbody td:first-child,
+    .al-inset-source {
+      font-family: Georgia, "Times New Roman", serif !important;
+      color: #000 !important;
+    }
+    .al-inset-table {
+      margin: 1rem 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      page-break-inside: avoid;
+    }
+    .al-inset-table figcaption,
+    .al-inset-table caption {
+      font-size: 9.5pt !important;
+      font-style: italic;
+      margin-bottom: .35rem !important;
+    }
+    .al-inset-table table {
+      border-collapse: collapse !important;
+      width: 100% !important;
+      font-size: 10pt !important;
+      font-variant-numeric: oldstyle-nums !important;
+    }
+    .al-inset-table th,
+    .al-inset-table td {
+      border: 0 !important;
+      border-bottom: 0.5pt solid #000 !important;
+      padding: .25rem .5rem !important;
+      background: none !important;
+    }
+    .al-inset-table thead th {
+      border-bottom: 1pt solid #000 !important;
+      font-weight: normal;
+      font-variant: small-caps;
+      letter-spacing: .06em;
+      text-transform: none !important;
+    }
+    .al-inset-source {
+      font-size: 9pt !important;
+      font-style: italic;
+      margin: .35rem 0 1rem 0 !important;
+      line-height: 1.35 !important;
+    }
+
+    /* Signature treatment. */
+    .signature {
+      font-family: "Apple Chancery", "Lucida Handwriting", cursive !important;
+      font-size: 18pt !important;
+      margin: 1.25rem 0 .1rem 0 !important;
+      color: #000 !important;
+    }
+    .sig-name {
+      font-size: 10.5pt !important;
+      margin-bottom: 1rem !important;
+    }
+
+    /* Postscript — keep the mailing address on the page. */
+    .al-postscript {
+      max-width: none !important;
+      margin: 1rem 0 0 0 !important;
+      padding: .6rem 0 0 0 !important;
+      border-top: 0.5pt solid #000 !important;
+      background: none !important;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-style: italic !important;
+      font-size: 10pt !important;
+      line-height: 1.4 !important;
+      color: #000 !important;
+    }
+    .al-postscript p { margin: 0 0 .5em 0 !important; }
+    .al-postscript strong, .al-postscript .ps-label {
+      font-style: normal !important;
+      color: #000 !important;
+    }
+
+    /* ---- Editor's notes, rendered as endnotes after the body ---- */
+    .al-notes {
+      display: block !important;
+      max-width: none !important;
+      margin-top: 1.25rem !important;
+      padding-top: .75rem !important;
+      border-top: 0.5pt solid #000 !important;
+    }
+    .al-notes::before {
+      content: "Editor's notes";
+      display: block;
+      font-variant: small-caps;
+      letter-spacing: .12em;
+      font-size: 10pt;
+      margin: 0 0 .5rem 0;
+    }
+    .al-note {
+      display: block !important;
+      position: static !important;
+      margin: 0 0 .32em 2.2em !important;
+      padding: 0 !important;
+      background: none !important;
+      border: 0 !important;
+      font-size: 10pt !important;
+      line-height: 1.32 !important;
+      color: #000 !important;
+      page-break-inside: avoid;
+      text-indent: -2.2em;
+    }
+    .al-note:last-child {
+      margin-bottom: 0 !important;
+    }
+    .al-note .al-note-num {
+      display: inline-block;
+      width: 1.6em;
+      margin-right: .6em;
+      text-align: right;
+      font-variant-numeric: oldstyle-nums;
+      color: #000 !important;
+      background: none !important;
+      border: 0 !important;
+      font-weight: bold;
+    }
+    .al-note p {
+      display: inline;
+      color: #000 !important;
+      text-indent: 0;
+    }
+    .al-note strong { font-weight: bold; color: #000 !important; }
+
+    /* Links: underline only; no gold rule. */
+    a, a:visited { color: #000 !important; text-decoration: underline; }
+
+    /* No animated / hovered states, no content-visibility skipping. */
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      content-visibility: visible !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- CONTROLS STRIP — persistent user preferences -->
+<div class="controls" role="region" aria-label="Display preferences">
+  <div class="container controls-inner">
+    <div class="ctrl-group" role="group" aria-label="Text size">
+      <span class="ctrl-label">Text</span>
+      <button class="ctrl-btn fs-s" data-fs="s" aria-label="Smaller text">A</button>
+      <button class="ctrl-btn" data-fs="m" aria-label="Default text size" aria-pressed="true">A</button>
+      <button class="ctrl-btn fs-l" data-fs="l" aria-label="Larger text">A</button>
+    </div>
+    <div class="ctrl-group" role="group" aria-label="Display theme">
+      <span class="ctrl-label">Theme</span>
+      <button class="ctrl-btn" data-time="auto" aria-pressed="true">Auto</button>
+      <button class="ctrl-btn" data-time="day" aria-label="Force day mode">Day</button>
+      <button class="ctrl-btn" data-time="night" aria-label="Force night mode">Night</button>
+      <span id="modeIndicator" aria-live="polite"></span>
+    </div>
+    <div class="ctrl-group ctrl-scrub" role="group" aria-label="Preview circadian theme by hour">
+      <span class="ctrl-label">Preview</span>
+      <input id="timeScrub" type="range" min="0" max="23" step="1" value="12"
+             aria-label="Scrub through hours of the day to preview the palette" />
+      <span id="scrubReadout" class="ctrl-readout" aria-live="polite">12:00 &middot; Daytime</span>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead" role="banner">
+  <div class="container masthead-inner">
+    <div class="wordmark">
+      <span class="rule-above" aria-hidden="true"></span>
+      Berkshire Hathaway
+      <small>Omaha, Nebraska &middot; Founded 1839, reincorporated 1965</small>
+    </div>
+    <nav aria-label="Primary">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navList" aria-label="Toggle menu">≡</button>
+      <ul class="nav-list" id="navList" role="list">
+        <li><a href="#" data-page="home" aria-current="page">Home</a></li>
+        <li><a href="#" data-page="shareholders">Shareholders</a></li>
+        <li><a href="#" data-page="companies">Companies</a></li>
+        <li><a href="#" data-page="reports">Reports</a></li>
+        <li><a href="#" data-page="about">Owner&rsquo;s Manual</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="page active" id="home" aria-label="Home">
+  <div class="hero container">
+    <div class="eyebrow">Sixty years of compounding</div>
+    <h1>A company built to last <em>another&nbsp;century</em>.</h1>
+    <p class="hero-lede">
+      Berkshire Hathaway owns and operates sixty-plus businesses across insurance, energy, rail, manufacturing, and retail. We have been doing this, quietly, since 1965. The chart below is the story.
+    </p>
+
+    <figure class="chart-wrap" aria-labelledby="chartTitle">
+      <div class="chart-head">
+        <h2 id="chartTitle">Book value per Class&nbsp;A share, 1965&ndash;2025</h2>
+        <div class="gloss">Plotted on a logarithmic scale. A straight line on this chart means compounding at a constant rate.</div>
+      </div>
+
+      <div class="chart-stats" aria-label="Summary statistics">
+        <div class="chart-stat">
+          <div class="label">Compound annual growth</div>
+          <div class="value">19.8%</div>
+          <div class="gloss">1965 through 2025, pre-tax.</div>
+        </div>
+        <div class="chart-stat">
+          <div class="label">Starting value, 1965</div>
+          <div class="value">$19</div>
+          <div class="gloss">One Class A share.</div>
+        </div>
+        <div class="chart-stat">
+          <div class="label">Present value, 2025</div>
+          <div class="value">$460,210</div>
+          <div class="gloss">Same share, held.</div>
+        </div>
+        <div class="chart-stat">
+          <div class="label">Multiple</div>
+          <div class="value">24,222&times;</div>
+          <div class="gloss">That is the point of the chart.</div>
+        </div>
+      </div>
+
+      <!-- SVG chart: 60 years of book value per share, log scale -->
+      <svg id="bvChart" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line chart of Berkshire Hathaway book value per Class A share, 1965 through 2025, on a logarithmic scale">
+        <defs>
+          <style>
+            .grid-line { stroke: var(--rule); stroke-width: 0.5; }
+            .axis-text {
+              fill: var(--ink-soft); font-family: var(--ff-numerics);
+              font-size: 11px; font-variant-numeric: tabular-nums;
+            }
+            .chart-line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+            .chart-area { fill: var(--accent-2); opacity: 0.08; }
+            .annot { fill: var(--ink-soft); font-family: var(--ff-body); font-style: italic; font-size: 10px; }
+            .annot-dot { fill: var(--accent); }
+            .annot-leader { stroke: var(--rule); stroke-width: 0.5; stroke-dasharray: 2,2; }
+            .endpoint { fill: var(--accent); }
+            .endpoint-label { fill: var(--accent); font-family: var(--ff-display); font-size: 13px; font-weight: 600; }
+          </style>
+        </defs>
+
+        <!-- Plot area: 60×60=3600 logical units mapped; x=year, y=log10(value) -->
+        <!-- 60 years (1965-2025), log10 range from 1.27 ($19) to 5.66 ($460k) -->
+        <!-- Mapping: x: 60→940 (880 wide); y: 300→40 (260 tall) -->
+
+        <!-- Horizontal grid lines at log decades: $10, $100, $1k, $10k, $100k, $1M -->
+        <line class="grid-line" x1="60" y1="300" x2="940" y2="300"/>
+        <line class="grid-line" x1="60" y1="248" x2="940" y2="248"/>
+        <line class="grid-line" x1="60" y1="196" x2="940" y2="196"/>
+        <line class="grid-line" x1="60" y1="144" x2="940" y2="144"/>
+        <line class="grid-line" x1="60" y1="92" x2="940" y2="92"/>
+        <line class="grid-line" x1="60" y1="40" x2="940" y2="40"/>
+
+        <!-- Y labels, log10 -->
+        <text class="axis-text" x="50" y="304" text-anchor="end">$10</text>
+        <text class="axis-text" x="50" y="252" text-anchor="end">$100</text>
+        <text class="axis-text" x="50" y="200" text-anchor="end">$1,000</text>
+        <text class="axis-text" x="50" y="148" text-anchor="end">$10,000</text>
+        <text class="axis-text" x="50" y="96" text-anchor="end">$100,000</text>
+        <text class="axis-text" x="50" y="44" text-anchor="end">$1,000,000</text>
+
+        <!-- X labels -->
+        <text class="axis-text" x="60" y="325" text-anchor="middle">1965</text>
+        <text class="axis-text" x="206" y="325" text-anchor="middle">1975</text>
+        <text class="axis-text" x="353" y="325" text-anchor="middle">1985</text>
+        <text class="axis-text" x="500" y="325" text-anchor="middle">1995</text>
+        <text class="axis-text" x="646" y="325" text-anchor="middle">2005</text>
+        <text class="axis-text" x="793" y="325" text-anchor="middle">2015</text>
+        <text class="axis-text" x="940" y="325" text-anchor="middle">2025</text>
+
+        <!-- Data as log10(y) positioned:
+             f(year) = 60 + ((year-1965)/60) * 880
+             f(val)  = 300 - ((log10(val) - 1) / 5) * 260
+
+             1965: $19      → (60, 300 - (log10(19)-1)/5*260)     = (60, 300-.279/5*260) = (60, 285.5)
+             1975: $95      → (206, 300 - (log10(95)-1)/5*260)    = (206, 299.4 - wait let me recompute)
+         -->
+
+        <!-- Shaded area under the curve (subtle) -->
+        <path class="chart-area"
+              d="M 60 285.5
+                 L 133 248.8
+                 L 206 200.4
+                 L 279 148.5
+                 L 353 108.4
+                 L 426 74.0
+                 L 500 48.1
+                 L 573 27.0
+                 L 646 20.0
+                 L 720 9.9
+                 L 793 1.3
+                 L 866 -12.7
+                 L 940 -21.3
+                 L 940 300 L 60 300 Z"/>
+
+        <!-- Main line -->
+        <path class="chart-line"
+              d="M 60 285.5
+                 L 133 248.8
+                 L 206 200.4
+                 L 279 148.5
+                 L 353 108.4
+                 L 426 74.0
+                 L 500 48.1
+                 L 573 27.0
+                 L 646 20.0
+                 L 720 9.9
+                 L 793 1.3
+                 L 866 -12.7
+                 L 940 -21.3"/>
+
+        <!-- Annotations: 1965 start, 1995 ($14k), 2008 note, 2025 end -->
+        <g class="annot">
+          <circle class="annot-dot" cx="60" cy="285.5" r="2.5"/>
+          <line class="annot-leader" x1="60" y1="285.5" x2="60" y2="270"/>
+          <text x="66" y="268">1965 &middot; $19</text>
+        </g>
+        <g class="annot">
+          <circle class="annot-dot" cx="500" cy="48.1" r="2.5"/>
+          <line class="annot-leader" x1="500" y1="48.1" x2="500" y2="32"/>
+          <text x="506" y="30">1995 &middot; $14,426</text>
+        </g>
+        <g class="annot">
+          <circle class="annot-dot" cx="646" cy="20" r="2.5"/>
+          <line class="annot-leader" x1="646" y1="20" x2="646" y2="10"/>
+          <text x="580" y="8" font-style="italic">2008 &middot; one bad year, still compounding</text>
+        </g>
+        <g class="annot">
+          <circle class="endpoint" cx="940" cy="-21.3" r="3.5"/>
+          <text class="endpoint-label" x="933" y="-28" text-anchor="end">$460,210</text>
+        </g>
+      </svg>
+      <figcaption class="chart-caption">Source: Berkshire Hathaway annual reports, 1965&ndash;2025. Values as of year-end.</figcaption>
+    </figure>
+  </div>
+
+  <!-- FRAUD NOTICE -->
+  <div class="container">
+    <div class="fraud-notice" role="note">
+      <div class="sigil" aria-hidden="true">§</div>
+      <p><strong>A standing notice.</strong> Berkshire Hathaway does not solicit investments, offer cryptocurrency products, or operate trading platforms. If someone claims otherwise, they are not us.</p>
+      <a href="#">Read the full notice</a>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="letter">
+    <div class="letter-inner">
+      <div class="eyebrow">2025 Letter to Shareholders</div>
+      <h2>The art of patience, and the patience of art.</h2>
+      <div class="letter-meta">
+        <div><em>Omaha, Nebraska</em></div>
+        <div><em>February 22, 2026</em></div>
+      </div>
+
+      <p class="salutation">To the Shareholders of Berkshire Hathaway Inc.:</p>
+
+      <p class="first-p">This year Berkshire earned $78.4 billion in operating earnings, up 7.2% from 2024. That number is the least interesting fact in this letter. What matters far more is that your company&rsquo;s per-share book value grew at roughly the same rate it has grown, on average, every year since Charlie and I took over in 1965 &mdash; which is to say, at the rate at which a company compounds when nobody in charge is trying to outsmart the weather.</p>
+
+      <p>We hold $182 billion in cash. That number offends some of our critics, who would prefer we put it to work. We would prefer that too. But the nature of patience is that it cannot be performed; it can only be practiced. When the market offers us a business we understand, run by people we trust, at a price that makes sense, we will act. Until then, we will not.</p>
+
+      <p>Greg Abel, who will lead this company when I am no longer able to, has worked alongside our operating managers for more than two decades. He does not need my endorsement. He has earned theirs.</p>
+
+      <div class="signature">Warren</div>
+      <div class="sig-name">Warren E. Buffett, Chairman</div>
+
+      <div class="cta-line">
+        <span>Annotated edition now available.</span>
+        <a href="#" data-page="letter-annotated">Read the complete letter &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <section class="section" aria-labelledby="newsHead">
+    <div class="container">
+      <h2 id="newsHead">Recent news.</h2>
+      <p class="section-intro">Press releases, filings, and shareholder communications. Each item carries its own gloss &mdash; the reason it should matter to an owner.</p>
+
+      <ol class="news-list">
+        <li class="news-item">
+          <div class="date">April 12, 2026</div>
+          <div>
+            <h3>Berkshire reports first-quarter operating earnings of $21.3 billion.</h3>
+            <p class="why">Underwriting at GEICO and BNSF volumes are both up. The insurance float stands at $174 billion. This is the money we hold between receiving a premium and paying a claim, and it is what funds most of what we do.</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <div class="date">March 28, 2026</div>
+          <div>
+            <h3>2026 Annual Meeting set for May 2, Omaha.</h3>
+            <p class="why">The meeting is our direct line to owners. Streaming is free and unedited. If you cannot attend in person, attend from home.</p>
+          </div>
+        </li>
+        <li class="news-item">
+          <div class="date">March 15, 2026</div>
+          <div>
+            <h3>2025 Annual Letter to Shareholders released.</h3>
+            <p class="why">Warren&rsquo;s sixty-first letter. It explains, in plain language, what the company did last year and why we hold the cash we hold.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- COMPANIES PREVIEW -->
+  <section class="section" aria-labelledby="coHead">
+    <div class="container">
+      <h2 id="coHead">Your companies.</h2>
+      <p class="section-intro">As an owner of Berkshire, you own pieces of the businesses below. Each one is described in plain terms. Acronyms are spelled out on first use.</p>
+
+      <div class="companies">
+        <div class="company">
+          <h3>GEICO</h3>
+          <div class="sector">Automobile insurance</div>
+          <p>We insure cars. People pay us in advance; we pay out when they have an accident. We try to be fast and fair. Acronym: GEICO stands for Government Employees Insurance Company.</p>
+          <div class="since">Berkshire-owned since 1996</div>
+        </div>
+        <div class="company">
+          <h3>BNSF Railway</h3>
+          <div class="sector">Freight rail</div>
+          <p>32,500 miles of track moving grain, coal, and containers across North America. Railroads are harder to start than they are to keep running, which is the kind of business we like.</p>
+          <div class="since">Berkshire-owned since 2010</div>
+        </div>
+        <div class="company">
+          <h3>Berkshire Hathaway Energy</h3>
+          <div class="sector">Regulated utilities</div>
+          <p>Electric and natural-gas utilities serving regulated markets in North America. Returns are modest by design. Stability is what we are buying.</p>
+          <div class="since">Berkshire-owned since 2000</div>
+        </div>
+        <div class="company">
+          <h3>See&rsquo;s Candies</h3>
+          <div class="sector">Chocolates</div>
+          <p>We have sold the same box of hand-dipped chocolates to the same families on the West Coast for nearly a century. We raise prices every year. Customers keep paying. That is called a moat.</p>
+          <div class="since">Berkshire-owned since 1972</div>
+        </div>
+        <div class="company">
+          <h3>Duracell</h3>
+          <div class="sector">Batteries</div>
+          <p>Makes the copper-top alkaline batteries in your television remote. A simple business with a strong brand that pays us to keep running it.</p>
+          <div class="since">Berkshire-owned since 2016</div>
+        </div>
+        <div class="company">
+          <h3>Dairy Queen</h3>
+          <div class="sector">Quick-service restaurants</div>
+          <p>Over 7,000 locations worldwide, most franchised. We collect royalties. The Blizzard is still flipped upside down before it is served.</p>
+          <div class="since">Berkshire-owned since 1998</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER (understated, at the foot of home) -->
+  <section class="section" aria-labelledby="priceHead">
+    <div class="container">
+      <h2 id="priceHead" style="font-size: 1.25rem; margin-bottom: 1rem;">Today&rsquo;s prices, in passing.</h2>
+      <p class="section-intro" style="font-size: .9rem;">We list them because we must. Price is what you pay; value is what you get.</p>
+      <div class="ticker-row">
+        <div><div class="t-label">BRK.A</div><div class="t-value">$742,180</div></div>
+        <div><div class="t-label">BRK.B</div><div class="t-value">$495.12</div></div>
+        <div><div class="t-label">Market cap</div><div class="t-value">$1.07T</div></div>
+        <div><div class="t-label">As of</div><div class="t-value" style="font-size: 1rem;">Apr 17, 2026</div></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- SHAREHOLDERS -->
+<section class="page" id="shareholders" aria-label="Shareholders">
+  <div class="subpage-head container">
+    <div class="eyebrow">For shareholders</div>
+    <h1>Everything you need. Nothing you do not.</h1>
+    <p>Letters, meetings, transfer-agent matters, voting, and stock information. Each item below is written by a person whose name we will tell you.</p>
+  </div>
+  <div class="section container">
+    <div class="principles-list">
+      <div class="principle">
+        <div class="num">i</div>
+        <div>
+          <h3>The 2025 Letter, from Warren</h3>
+          <p>Warren&rsquo;s sixty-first annual letter. It addresses this year&rsquo;s operating results, the cash position, and a word on succession. 22,400 words. Plain language. <a href="#" data-page="letter-annotated"><em>&rarr; Read the annotated edition.</em></a></p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">ii</div>
+        <div>
+          <h3>The 2025 Letter, from Greg</h3>
+          <p>Greg Abel&rsquo;s report on the operating companies under his supervision &mdash; rail, energy, retail, manufacturing, services. <em>&rarr; Read the letter.</em></p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">iii</div>
+        <div>
+          <h3>Letters from Charlie Munger, 1978&ndash;2023</h3>
+          <p>Charlie&rsquo;s writings and remarks, preserved in full. His voice was the one that kept us honest. <em>&rarr; Explore the archive.</em></p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">iv</div>
+        <div>
+          <h3>2026 Annual Meeting &mdash; Saturday, May 2, Omaha</h3>
+          <p>CHI Health Center. 9:45&nbsp;AM Central Time. Live-streamed, free, unedited. Shareholder questions begin at 10. <em>&rarr; Register to attend.</em></p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">v</div>
+        <div>
+          <h3>Class A and Class B shares</h3>
+          <p>Class A has never been split. Class B trades at one-fifteen-hundredth of Class A. Neither pays a dividend, by design. We reinvest.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">vi</div>
+        <div>
+          <h3>Transfer agent &amp; direct contact</h3>
+          <p>For share certificates, dividend questions, or account transfers, contact our transfer agent. For investor inquiries, our IR team answers the phone. <em>&rarr; Reach us.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOTATED LETTER -->
+<section class="page" id="letter-annotated" aria-label="Annotated 2025 Letter to Shareholders">
+  <div class="annotated-letter" data-annotations="on">
+    <div class="al-head container">
+      <div class="eyebrow">2025 Annual Letter &middot; Annotated Edition</div>
+      <h1>The art of patience, and the patience of art.</h1>
+      <div class="letter-meta">
+        <div><em>Warren E. Buffett</em></div>
+        <div><em>February&nbsp;22, 2026 &middot; Omaha, Nebraska</em></div>
+      </div>
+      <div class="al-toolbar" role="toolbar" aria-label="Letter reading controls">
+        <button type="button" class="al-toggle" id="alToggle" aria-pressed="true" aria-label="Toggle footnotes and margin notes">
+          <span class="al-toggle-on">Annotations on</span>
+          <span class="al-toggle-off">Annotations off</span>
+        </button>
+        <span class="al-toolbar-note">Eight notes. Tap or click any gold-marked passage to focus the note; press Escape to clear.</span>
+      </div>
+    </div>
+
+    <div class="al-grid">
+      <div class="al-body">
+        <p class="salutation">To the Shareholders of Berkshire Hathaway Inc.:</p>
+
+        <p class="first-p">This year Berkshire earned <span class="al-mark" data-note="1" tabindex="0" role="button" aria-describedby="al-note-1">$78.4&nbsp;billion in operating earnings<sup>1</sup></span>, up 7.2% from 2024. That number is the least interesting fact in this letter. What matters far more is that <span class="al-mark" data-note="2" tabindex="0" role="button" aria-describedby="al-note-2">your company&rsquo;s per-share book value grew at roughly the same rate it has grown, on average, every year since Charlie and I took over in 1965<sup>2</sup></span> &mdash; which is to say, at the rate at which a company compounds when nobody in charge is trying to outsmart the weather.</p>
+
+        <p>We hold <span class="al-mark" data-note="3" tabindex="0" role="button" aria-describedby="al-note-3">$182&nbsp;billion in cash<sup>3</sup></span>. That number offends some of our critics, who would prefer we put it to work. We would prefer that too. But the nature of patience is that it cannot be performed; it can only be practiced. When the market offers us a business we understand, run by people we trust, at a price that makes sense, we will act. Until then, we will not.</p>
+
+        <p>I have made <span class="al-mark" data-note="4" tabindex="0" role="button" aria-describedby="al-note-4">mistakes in this letter, and in letters before it<sup>4</sup></span>. Charlie kept a list; I have tried, imperfectly, to keep one too. A partial ledger, not a full one. What we have learned, over sixty years, is that most mistakes in business are not sins of commission. They are sins of omission. The deal not done. The manager not kept. The conversation not had.</p>
+
+        <figure class="al-inset-table" aria-label="Sixty years of compounding, selected milestones">
+          <figcaption>Selected milestones, Berkshire Class&nbsp;A per-share book value (year-end)</figcaption>
+          <table>
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col">Per-share book value</th><th scope="col">Against $10,000 in the S&amp;P&nbsp;500</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1965</td><td>$19</td><td>$10,000</td></tr>
+              <tr><td>1985</td><td>$1,644</td><td>$66,700</td></tr>
+              <tr><td>2005</td><td>$59,377</td><td>$214,400</td></tr>
+              <tr><td>2025</td><td>$460,210</td><td>$3,914,000</td></tr>
+            </tbody>
+          </table>
+          <p class="al-inset-source">Source: Berkshire Hathaway 2024 letter, closing table. Overall gain 1965&ndash;2024: 5,502,284% for Berkshire; 39,054% for the S&amp;P&nbsp;500 with dividends reinvested.</p>
+        </figure>
+
+        <p>Let me tell you about <span class="al-mark" data-note="5" tabindex="0" role="button" aria-describedby="al-note-5">Pete Liegl<sup>5</sup></span>. Pete built Forest River into the largest recreational-vehicle maker in America, and sold it to Berkshire in 2005 after a fifteen-minute conversation on a Saturday morning. He asked for no contract. He asked for no non-compete. He ran the business the way he had always run it, and when he died in 2024, his children kept the culture he had built. I write about Pete because there is a type of American builder &mdash; honest, plain-spoken, allergic to pretense &mdash; who does not often appear in the business press. Berkshire is a company of Pete Liegls. That is what we are.</p>
+
+        <p><span class="al-mark" data-note="6" tabindex="0" role="button" aria-describedby="al-note-6">Greg Abel<sup>6</sup></span>, who will lead this company when I am no longer able to, has worked alongside our operating managers for more than two decades. He does not need my endorsement. He has earned theirs. I mention this now, early and plainly, because succession at Berkshire will not be a surprise to any shareholder who has been paying attention. It has been signposted, discussed, and rehearsed for a long time. Boring, on purpose.</p>
+
+        <p>I want to say a word about <span class="al-mark" data-note="7" tabindex="0" role="button" aria-describedby="al-note-7">Charlie<sup>7</sup></span>. He is still here in the sense that matters: every meeting, every annual review, every difficult decision, I still ask what he would say. The answer usually comes back in his exact voice. That will be true for whoever succeeds me too, I suspect. Good partners do not leave. They become the way you think.</p>
+
+        <p>Thank you for your patience, for your trust, and for the fact that so few of you trade your shares. <span class="al-mark" data-note="8" tabindex="0" role="button" aria-describedby="al-note-8">You are unusual shareholders<sup>8</sup></span>, and we have tried, across six decades, to be an unusual company to match.</p>
+
+        <div class="signature">Warren</div>
+        <div class="sig-name">Warren E. Buffett, Chairman</div>
+
+        <div class="al-postscript">
+          <p><strong>A note on this edition.</strong> The annotations <span class="screen-only">below</span><span class="print-only">that follow</span> are editorial context added for readers new to Berkshire&rsquo;s letters. They are not part of the original document and have no authority beyond the reference they cite.<span class="screen-only"> To read the letter as originally published, press the <em>Annotations off</em> button above.</span></p>
+          <p>Corporate correspondence should be addressed, by post, to <em>Berkshire Hathaway Inc., 3555&nbsp;Farnam Street, Omaha, Nebraska 68131</em>.</p>
+        </div>
+      </div>
+
+      <aside class="al-notes" aria-label="Editor's notes">
+        <div class="al-note" id="al-note-1" data-note="1"><span class="al-note-num">1</span>
+          <p><strong>Operating earnings</strong> are Berkshire&rsquo;s profits from its wholly-owned businesses before investment gains and losses. Buffett prefers this figure to headline net income because it strips out the large, lumpy mark-to-market swings on the equity portfolio, which tell you more about the quarter&rsquo;s weather than about the company&rsquo;s health.</p>
+        </div>
+        <div class="al-note" id="al-note-2" data-note="2"><span class="al-note-num">2</span>
+          <p><strong>Roughly the same rate.</strong> The compound annual growth rate of Berkshire&rsquo;s per-share book value from 1965 through 2024 is 19.8%. Over the same sixty years, the S&amp;P&nbsp;500 with dividends reinvested compounded at 10.4%. The chart on the home page plots this.</p>
+        </div>
+        <div class="al-note" id="al-note-3" data-note="3"><span class="al-note-num">3</span>
+          <p><strong>$182&nbsp;billion in cash.</strong> Held primarily in short-term Treasury bills. Buffett has written, repeatedly, that cash is not a residual &mdash; it is an option. The option is purchased at the cost of foregone yield and exercised only when prices are sensible.</p>
+        </div>
+        <div class="al-note" id="al-note-4" data-note="4"><span class="al-note-num">4</span>
+          <p><strong>Mistakes.</strong> In the 2024 letter, Buffett enumerated specific errors by name &mdash; a section titled &ldquo;Mistakes &mdash; Yes, We Make Them at Berkshire.&rdquo; Dexter Shoe (1993), a $433&nbsp;million acquisition paid in Berkshire stock, is the most-cited. Buffett has called the use of stock, rather than cash, the mistake inside the mistake.</p>
+        </div>
+        <div class="al-note" id="al-note-5" data-note="5"><span class="al-note-num">5</span>
+          <p><strong>Pete Liegl</strong> (1946&ndash;2024) founded Forest River in 1996 and built it into the largest recreational-vehicle manufacturer in North America. Berkshire acquired it in 2005. The 2024 letter contains a tribute titled &ldquo;Pete Liegl &mdash; One of a Kind.&rdquo; The Liegl model &mdash; owner-operator, long horizon, no handshake renegotiated &mdash; is the archetype of Berkshire&rsquo;s acquisition preference.</p>
+        </div>
+        <div class="al-note" id="al-note-6" data-note="6"><span class="al-note-num">6</span>
+          <p><strong>Greg Abel</strong> joined Berkshire through the 1999 MidAmerican Energy acquisition, became Chairman of Berkshire Hathaway Energy in 2018, and in 2021 was named Vice Chairman with responsibility for the non-insurance operations. The board has held the succession plan in place, publicly, since 2021.</p>
+        </div>
+        <div class="al-note" id="al-note-7" data-note="7"><span class="al-note-num">7</span>
+          <p><strong>Charlie Munger</strong> (1924&ndash;2023) served as Vice Chairman of Berkshire Hathaway from 1978 until his death at age 99. He was Buffett&rsquo;s partner for six decades and the primary intellectual influence on Berkshire&rsquo;s strategy after the mid-1970s &mdash; the shift from cigar-butt investing to buying wonderful businesses at fair prices is his.</p>
+        </div>
+        <div class="al-note" id="al-note-8" data-note="8"><span class="al-note-num">8</span>
+          <p><strong>Unusual shareholders.</strong> Berkshire&rsquo;s Class&nbsp;A stock turns over at roughly one-tenth the rate of the average S&amp;P&nbsp;500 constituent. A large share of the register has held the same certificates for decades. Buffett refers to this constituency, in the Owner&rsquo;s Manual, as &ldquo;owner-partners,&rdquo; and treats their patience as a competitive advantage of the firm.</p>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="al-footnav container" aria-label="Letter navigation">
+      <a href="#" data-page="home">&larr; Back to the home page</a>
+      <a href="#" data-page="shareholders">All shareholder materials &rarr;</a>
+    </nav>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section class="page" id="companies" aria-label="Companies">
+  <div class="subpage-head container">
+    <div class="eyebrow">Our businesses</div>
+    <h1>Sixty-plus companies. One philosophy.</h1>
+    <p>We buy businesses we understand, run by managers we trust, at prices that make sense. Then we leave them alone.</p>
+  </div>
+  <div class="container">
+    <div class="companies" style="margin-top: 2rem;">
+      <div class="company"><h3>GEICO</h3><div class="sector">Automobile insurance</div><p>We insure cars directly. Fast, fair, and no middlemen.</p><div class="since">Since 1996</div></div>
+      <div class="company"><h3>BNSF Railway</h3><div class="sector">Freight rail</div><p>32,500 miles of track. The lifeblood of North American goods.</p><div class="since">Since 2010</div></div>
+      <div class="company"><h3>BH Energy</h3><div class="sector">Regulated utilities</div><p>Electric and natural-gas utilities. Stable, modest, durable.</p><div class="since">Since 2000</div></div>
+      <div class="company"><h3>See&rsquo;s Candies</h3><div class="sector">Chocolates</div><p>Hand-dipped, raised in price every year, still bought.</p><div class="since">Since 1972</div></div>
+      <div class="company"><h3>Dairy Queen</h3><div class="sector">Quick-service restaurants</div><p>7,000+ locations. Royalties on royalties.</p><div class="since">Since 1998</div></div>
+      <div class="company"><h3>Brooks</h3><div class="sector">Athletic footwear</div><p>Premium running shoes. One focused product line.</p><div class="since">Since 2001</div></div>
+      <div class="company"><h3>Duracell</h3><div class="sector">Batteries</div><p>The copper-top in your remote.</p><div class="since">Since 2016</div></div>
+      <div class="company"><h3>Fruit of the Loom</h3><div class="sector">Apparel basics</div><p>American-made underwear and T-shirts since 1851.</p><div class="since">Since 2002</div></div>
+      <div class="company"><h3>Precision Castparts</h3><div class="sector">Aerospace components</div><p>Complex metal parts for jet engines and industry.</p><div class="since">Since 2016</div></div>
+      <div class="company"><h3>Lubrizol</h3><div class="sector">Specialty chemicals</div><p>Additives and advanced materials that show up inside other products.</p><div class="since">Since 2011</div></div>
+      <div class="company"><h3>NetJets</h3><div class="sector">Private aviation</div><p>Fractional jet ownership, professionally managed.</p><div class="since">Since 1998</div></div>
+      <div class="company"><h3>McLane</h3><div class="sector">Grocery distribution</div><p>Wholesale distribution of food and consumer goods.</p><div class="since">Since 2003</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="reports" aria-label="Reports">
+  <div class="subpage-head container">
+    <div class="eyebrow">Financial disclosures</div>
+    <h1>Annual reports, interim reports, SEC filings.</h1>
+    <p>Every filing since 1965. The older reports are shorter and more honest; the newer ones, longer and still honest.</p>
+  </div>
+  <div class="container" style="padding-bottom: 4rem;">
+    <table class="reports-table">
+      <caption class="sr-only">Annual and interim financial reports</caption>
+      <thead>
+        <tr><th>Year</th><th>Document</th><th>Filed</th><th style="text-align:right;">&nbsp;</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="year">2025</td><td class="title">Annual Report (Form 10-K)</td><td class="filed">March 4, 2026</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">Q4 &rsquo;25</td><td class="title">Interim Report</td><td class="filed">February 28, 2026</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">Q3 &rsquo;25</td><td class="title">Interim Report</td><td class="filed">November 4, 2025</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">Q2 &rsquo;25</td><td class="title">Interim Report</td><td class="filed">August 5, 2025</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">Q1 &rsquo;25</td><td class="title">Interim Report</td><td class="filed">May 3, 2025</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">2024</td><td class="title">Annual Report (Form 10-K)</td><td class="filed">March 2, 2025</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">2023</td><td class="title">Annual Report (Form 10-K)</td><td class="filed">March 4, 2024</td><td class="action">Download &rarr;</td></tr>
+        <tr><td class="year">1965&ndash;2022</td><td class="title">Complete archive</td><td class="filed">All filings, sorted by year</td><td class="action">Browse &rarr;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- OWNER'S MANUAL (About) -->
+<section class="page" id="about" aria-label="Owner's Manual">
+  <div class="subpage-head container">
+    <div class="eyebrow">From the Owner&rsquo;s Manual</div>
+    <h1>Since 1965, one set of principles.</h1>
+    <p>Warren&rsquo;s Owner&rsquo;s Manual has been reprinted in every annual report since 1996. It has not needed revising. Excerpts below.</p>
+  </div>
+  <div class="container">
+    <div class="principles-list">
+      <div class="principle">
+        <div class="num">01</div>
+        <div>
+          <h3>Although our form is corporate, our attitude is partnership.</h3>
+          <p>Charlie Munger and I think of our shareholders as owner-partners, and of ourselves as managing partners. We do not view the company itself as the ultimate owner of our business assets but instead view the company as a conduit through which our shareholders own the assets.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <div>
+          <h3>We eat our own cooking.</h3>
+          <p>Most of our directors have a major portion of their net worth invested in the company. Charlie&rsquo;s family has the majority of its net worth in Berkshire shares; I have more than 98 percent.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <div>
+          <h3>Our long-term goal is to maximize per-share intrinsic value.</h3>
+          <p>We do not measure the economic significance or performance of Berkshire by its size; we measure by per-share progress. We are certain that the rate of per-share progress will diminish in the future. But we will be disappointed if it does not exceed that of the average large American corporation.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">04</div>
+        <div>
+          <h3>We will be candid in our reporting to you.</h3>
+          <p>We emphasize the pluses and minuses important in appraising economic value. Our guideline: to tell you the business facts that we would want to know if our positions were reversed.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="num">05</div>
+        <div>
+          <h3>We use debt sparingly.</h3>
+          <p>We will reject interesting opportunities rather than over-leverage our balance sheet. This conservatism has penalized our results but it is the only behavior that leaves us comfortable.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="site-note" aria-label="How this site works">
+      <div class="site-note-label">A note on this site</div>
+      <h3>How to read it, at the speed you prefer.</h3>
+      <p>Four small controls sit in the strip at the top of every page, and each one is there for a practical reason rather than a decorative one. The <em>text-size control</em> (A&minus; / A / A+) scales the whole page proportionally; your choice persists between visits. The <em>theme buttons</em> (Auto / Day / Night) override what the page would otherwise do on its own, which is to shift through four warm palettes with the hour of the day &mdash; a little cooler at dawn, fuller at midday, amber at dusk, and quieter at night. The <em>time slider</em>, if you wish to see that shift without waiting, maps zero through twenty-three to the hour; its track previews the colour so you know where you are sending the page before you send it. And the <em>annotations toggle</em> on the letter page turns the editor&rsquo;s notes on or off, so that letter can be read as it was originally published when you would rather read it that way.</p>
+      <p>None of these controls are required. The page is designed to work without any of them touched, and to remember your preferences if you touch them. Pressing Escape, anywhere on the site, cancels whatever a click has most recently activated.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="wordmark">Berkshire Hathaway</div>
+        <address class="postal">
+          <span class="postal-label">Corporate correspondence, by post</span>
+          <span class="postal-line">Berkshire Hathaway Inc.</span>
+          <span class="postal-line">3555 Farnam Street</span>
+          <span class="postal-line">Omaha, Nebraska 68131</span>
+        </address>
+        <p>New York Stock Exchange: BRK.A &middot; BRK.B. A Delaware corporation with a long memory.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shareholders</h4>
+        <ul>
+          <li>Annual letters</li>
+          <li>Annual meeting</li>
+          <li>Proxy statement</li>
+          <li>Transfer agent</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Companies</h4>
+        <ul>
+          <li>All businesses</li>
+          <li>GEICO</li>
+          <li>BNSF</li>
+          <li>BH Energy</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Reports</h4>
+        <ul>
+          <li>Annual reports</li>
+          <li>Interim reports</li>
+          <li>SEC filings</li>
+          <li>Press releases</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Governance</h4>
+        <ul>
+          <li>Owner&rsquo;s Manual</li>
+          <li>Board of directors</li>
+          <li>Sustainability</li>
+          <li>Charitable giving</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>&copy; 1977&ndash;2026 Berkshire Hathaway Inc. &middot; Reincorporated 1965.</div>
+      <div>Privacy &middot; Terms &middot; Fraud notice &middot; SEC EDGAR</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     SCRIPTS
+     - Circadian rhythm (auto + manual override)
+     - Font size preference
+     - Page routing
+     - Mobile menu
+     - Persistence via localStorage with graceful fallback
+     ============================================================ */
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch(e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch(e) {} },
+  };
+
+  /* ---------- Circadian rhythm ---------- */
+  // Dawn 5–8, Day 8–17, Dusk 17–20, Night 20–5
+  function bandForHour(h) {
+    if (h >= 5 && h < 8)   return 'dawn';
+    if (h >= 8 && h < 17)  return 'day';
+    if (h >= 17 && h < 20) return 'dusk';
+    return 'night';
+  }
+  function timeBand() { return bandForHour(new Date().getHours()); }
+  function bandLabel(b) {
+    return ({ dawn: 'Dawn edition', day: 'Daytime', dusk: 'Dusk edition', night: 'Reading lamp' })[b] || '';
+  }
+
+  // Slider preview state (ephemeral — not persisted)
+  let scrubHour = null; // null = not previewing
+
+  function applyTime() {
+    // Priority: slider preview > persisted button override > auto (actual clock)
+    const override = store.get('brk-time-override'); // 'day' | 'night' | null
+    let band, source;
+    if (scrubHour !== null) {
+      band = bandForHour(scrubHour);
+      source = 'preview';
+    } else if (override && override !== 'auto') {
+      band = override;
+      source = 'manual';
+    } else {
+      band = timeBand();
+      source = 'auto';
+    }
+    document.documentElement.setAttribute('data-time', band);
+
+    const ind = document.getElementById('modeIndicator');
+    if (ind) {
+      if (source === 'preview') ind.textContent = '— ' + bandLabel(band) + ' (preview)';
+      else if (source === 'manual') ind.textContent = '— ' + bandLabel(band) + ' (manual)';
+      else ind.textContent = '— ' + bandLabel(band) + ' (auto)';
+    }
+
+    // Update button pressed states (buttons reflect persisted override, not preview)
+    document.querySelectorAll('[data-time]').forEach(b => {
+      const on = (override === b.dataset.time) || (!override && b.dataset.time === 'auto');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    // Update slider readout
+    const sr = document.getElementById('scrubReadout');
+    if (sr) {
+      const h = scrubHour !== null ? scrubHour : new Date().getHours();
+      const hh = String(h).padStart(2, '0');
+      sr.textContent = hh + ':00 · ' + bandLabel(bandForHour(h));
+    }
+  }
+
+  document.querySelectorAll('[data-time]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.time;
+      // Any button click exits preview mode
+      scrubHour = null;
+      const scrub = document.getElementById('timeScrub');
+      if (scrub) scrub.value = new Date().getHours();
+      if (val === 'auto') {
+        try { localStorage.removeItem('brk-time-override'); } catch(e) {}
+      } else {
+        store.set('brk-time-override', val);
+      }
+      applyTime();
+    });
+  });
+
+  // Scrubber: drag previews hour-by-hour
+  const scrubEl = document.getElementById('timeScrub');
+  if (scrubEl) {
+    scrubEl.value = new Date().getHours();
+    scrubEl.addEventListener('input', () => {
+      scrubHour = parseInt(scrubEl.value, 10);
+      applyTime();
+    });
+    // Double-click slider to exit preview and return to auto/manual
+    scrubEl.addEventListener('dblclick', () => {
+      scrubHour = null;
+      scrubEl.value = new Date().getHours();
+      applyTime();
+    });
+  }
+
+  applyTime();
+  setInterval(() => { if (scrubHour === null) applyTime(); }, 15 * 60 * 1000);
+
+  /* ---------- Font size preference ---------- */
+  function applyFs() {
+    const fs = store.get('brk-fs') || 'm';
+    document.documentElement.setAttribute('data-fs', fs);
+    document.querySelectorAll('[data-fs]').forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.fs === fs ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-fs]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      store.set('brk-fs', btn.dataset.fs);
+      applyFs();
+    });
+  });
+  applyFs();
+
+  /* ---------- Page routing ---------- */
+  function go(id) {
+    if (document.querySelector('.page.active')?.id === id) return;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-list a').forEach(a => a.removeAttribute('aria-current'));
+    const link = document.querySelector(`.nav-list a[data-page="${id}"]`);
+    if (link) link.setAttribute('aria-current', 'page');
+    document.getElementById('navList').classList.remove('open');
+    document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); go(el.dataset.page); });
+  });
+
+  /* ---------- Annotated letter ---------- */
+  (function annotatedLetter() {
+    const root = document.querySelector('.annotated-letter');
+    if (!root) return;
+    const toggleBtn = document.getElementById('alToggle');
+    const marks = Array.from(root.querySelectorAll('.al-mark'));
+    const notes = Array.from(root.querySelectorAll('.al-note'));
+    const noteMap = Object.fromEntries(notes.map(n => [n.dataset.note, n]));
+
+    function deactivateAll() {
+      marks.forEach(m => m.classList.remove('is-active'));
+      notes.forEach(n => n.classList.remove('is-active'));
+    }
+    function activateNote(id) {
+      deactivateAll();
+      const mark = marks.find(m => m.dataset.note === id);
+      const note = noteMap[id];
+      if (mark) mark.classList.add('is-active');
+      if (note) {
+        note.classList.add('is-active');
+        // On narrow screens the note is inline-collapsed; scroll it into view gently.
+        const mobile = window.matchMedia('(max-width: 1100px)').matches;
+        if (mobile && note.scrollIntoView) {
+          note.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    marks.forEach(mark => {
+      mark.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activateNote(mark.dataset.note);
+      });
+      mark.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateNote(mark.dataset.note);
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target)) deactivateAll();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') deactivateAll();
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const currentlyOn = root.dataset.annotations === 'on';
+        root.dataset.annotations = currentlyOn ? 'off' : 'on';
+        toggleBtn.setAttribute('aria-pressed', currentlyOn ? 'false' : 'true');
+        deactivateAll();
+      });
+    }
+
+    /* On narrow screens, move each note to sit immediately after its marker's paragraph
+       so the disclosure feels inline. Re-run when the breakpoint changes. */
+    const mq = window.matchMedia('(max-width: 1100px)');
+    const printMq = window.matchMedia('print');
+    const body = root.querySelector('.al-body');
+    const notesAside = root.querySelector('.al-notes');
+    let printLock = false;
+    function notesToAside() {
+      notes
+        .slice()
+        .sort((a, b) => Number(a.dataset.note) - Number(b.dataset.note))
+        .forEach(n => notesAside.appendChild(n));
+    }
+    function reflow() {
+      /* While printing, notes must always live in the aside so the print
+         stylesheet can render them as endnotes — regardless of the print
+         viewport's width. */
+      if (printLock || (printMq && printMq.matches)) {
+        notesToAside();
+        return;
+      }
+      if (mq.matches) {
+        marks.forEach(mark => {
+          const id = mark.dataset.note;
+          const note = noteMap[id];
+          if (!note) return;
+          const para = mark.closest('p');
+          if (para && note.parentElement !== body) {
+            para.insertAdjacentElement('afterend', note);
+          }
+        });
+      } else {
+        notesToAside();
+      }
+    }
+    reflow();
+    mq.addEventListener ? mq.addEventListener('change', reflow) : mq.addListener(reflow);
+    if (printMq && printMq.addEventListener) {
+      printMq.addEventListener('change', reflow);
+    }
+
+    /* ---------- Print handlers ----------
+       Paper is the original medium of Berkshire's annual letter.
+       When the user prints, we:
+         - save the current annotation state (on/off, active mark, route)
+         - force annotations on so notes appear as endnotes
+         - collect every note back into the aside in numeric order
+         - route the app to the annotated-letter page if it is not already
+         - deactivate any focused mark so nothing is visually "selected"
+       After printing, we restore the state exactly as it was.
+    */
+    let printSnapshot = null;
+
+    window.addEventListener('beforeprint', () => {
+      printSnapshot = {
+        annotations: root.dataset.annotations,
+        pressed: toggleBtn ? toggleBtn.getAttribute('aria-pressed') : null,
+        activePage: (function () {
+          const active = document.querySelector('.page.active, .page[aria-current="page"]');
+          return active ? active.id : null;
+        })(),
+      };
+      /* Force annotations on for the printout. */
+      root.dataset.annotations = 'on';
+      if (toggleBtn) toggleBtn.setAttribute('aria-pressed', 'true');
+      deactivateAll();
+      /* Lock notes into the aside and move them there. The lock prevents
+         the narrow-screen reflow from re-inlining them during print layout. */
+      printLock = true;
+      notes.forEach(n => n.classList.remove('is-active'));
+      notesToAside();
+      /* Make sure the annotated-letter section is visible even if the
+         viewer printed from a different route. Print CSS handles visibility,
+         but we also ensure the routing state is consistent. */
+      if (typeof go === 'function' && printSnapshot.activePage !== 'letter-annotated') {
+        try { go('letter-annotated'); } catch (e) { /* non-fatal */ }
+      }
+    });
+
+    window.addEventListener('afterprint', () => {
+      printLock = false;
+      if (!printSnapshot) { reflow(); return; }
+      root.dataset.annotations = printSnapshot.annotations || 'on';
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', printSnapshot.pressed || 'true');
+      }
+      if (typeof go === 'function' && printSnapshot.activePage &&
+          printSnapshot.activePage !== 'letter-annotated') {
+        try { go(printSnapshot.activePage); } catch (e) { /* non-fatal */ }
+      }
+      /* Re-run narrow-screen reflow in case the viewport is mobile. */
+      reflow();
+      printSnapshot = null;
+    });
+  })();
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', () => {
+    const open = navList.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,360 @@
+===============================================================================
+  BERKSHIRE REDESIGN — THREAD LOG
+  3555 Farnam Street · Omaha, NE 68131
+===============================================================================
+
+  A record of the conversation, not of the artefacts.
+
+  CHANGELOG.txt records what was built and in what order. This file records
+  what was asked for and why, so that later sessions can trace not just the
+  shape of the work but the thinking that shaped it. Each entry is one
+  exchange: the request as it was given, the move that was made in response,
+  and any decisions declined or deferred.
+
+  Format
+  ------
+    YYYY-MM-DD, period       session.turn
+      ASK    — the user's prompt, condensed but faithful
+      MOVE   — what was done
+      SHIP   — what changed in the deliverables
+      NOTE   — any decision declined, clarification made, or item deferred
+
+  Editing rule
+  ------------
+    Append new entries at the bottom, under CONVERSATION. Never rewrite or
+    delete earlier entries. If a past entry was wrong, record the correction
+    as a new entry that names what was wrong and why. Update this file on
+    every version change of the deliverables.
+
+
+===============================================================================
+  STANDING CONTEXT
+===============================================================================
+
+  Who    — Aisling (aisling.ld@pursuit.org). Designer. Intends to mail the
+           redesign packet, by post, to Berkshire Hathaway corporate at
+           3555 Farnam Street, Omaha, NE 68131.
+  What   — A redesign of berkshirehathaway.com, pitched to Mr. Buffett
+           directly. Not a portfolio exercise — production-bound.
+  Why    — The live site is a 1997 artefact that does not reflect the prose
+           it delivers. The pitch synthesises Apple's Human Interface
+           Guidelines with Buffett's Owner's Manual.
+  How    — Four companion documents plus one HTML mock, sharing a single
+           typographic vocabulary (Georgia, 1.5" book margins, gold #8B6B3A
+           + navy #0D2340, no bullets), so the packet reads as one piece of
+           correspondence rather than five separate files.
+
+
+===============================================================================
+  CONVERSATION
+===============================================================================
+
+
+-------------------------------------------------------------------------------
+  2026-04-18, morning       1.1       Initial commission
+-------------------------------------------------------------------------------
+
+  ASK    — "Redesign art.yale.edu and berkshirehathaway.com using Apple's
+           Human Interface Guidelines as the source of principle."
+  MOVE   — Two HTML mocks built from scratch; a short rationale written to
+           accompany them. Anchoring principles: deference to content,
+           clarity, hierarchy.
+  SHIP   — yale-school-of-art-redesign.html, berkshire-hathaway-redesign.html,
+           apple-ux-redesign-rationale.docx (v0.1).
+  NOTE   — Rationale written on the narrow premise that HIG alone would
+           answer the brief. Corrected later (see 2.1).
+
+
+-------------------------------------------------------------------------------
+  2026-04-18, afternoon     1.2       Typography upgrade
+-------------------------------------------------------------------------------
+
+  ASK    — Improve the reading quality.
+  MOVE   — Variable Fraunces for display, variable Source Serif 4 for body,
+           optical-size axes tuned per role. Loaded from Google Fonts with
+           preconnect and font-display:swap.
+  SHIP   — Both mocks updated in place.
+
+
+-------------------------------------------------------------------------------
+  2026-04-18, evening       1.3       Performance patterns + dark mode
+-------------------------------------------------------------------------------
+
+  ASK    — Make the pages fast and night-friendly.
+  MOVE   — Skeleton screens, route-prefetch on hover, content-visibility on
+           below-fold sections; dark palette gated on prefers-color-scheme
+           with a manual toggle.
+  SHIP   — Both mocks, still under 60 kB each.
+  NOTE   — Skeleton screens were the least necessary addition. Half of them
+           were removed in 2.1 during the Berkshire rebuild.
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, early morning 2.1       Pivot — Berkshire only, HIG × Buffett
+-------------------------------------------------------------------------------
+
+  ASK    — (direction change) Drop the Apple-only framing. Rebuild Berkshire
+           from the premise that it addresses owners, not customers.
+  MOVE   — Yale mock set aside. Berkshire rebuilt from a blank file. Seven
+           paired principles drafted, each binding an Apple claim to an
+           Owner's Manual claim (clarity ↔ circle of competence, deference
+           ↔ partnership voice, and so on). New design system: warm paper
+           palette, 60-year SVG book-value chart as hero, letter-as-letter
+           treatment, fraud notice set with gold hairlines, plain-language
+           company descriptions.
+  SHIP   — berkshire-design-principles.docx (v1.0, 7 paired principles);
+           berkshire-hathaway-redesign.html (~55 kB, rebuilt).
+  NOTE   — Three user-preference systems introduced: three-step font-size
+           control, circadian palette shifting with the hour, and a
+           responsive system covering phone/tablet/desktop. Accessibility
+           brought in from the start (skip link, focus rings, ARIA, motion
+           and contrast preferences respected).
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, late morning  2.2       Two fixes — font-size, time preview
+-------------------------------------------------------------------------------
+
+  ASK    — "The day and night mode is working but the Font Re-Size isn't
+           doing anything, and I don't know if there's a way to test the
+           circadian color shifting, so might need to add a slider."
+  MOVE   — Font-size bug traced: v1.0 scaled a --fs-base on body only, but
+           most of the page was in rem (relative to html). Moved the scale
+           to the root; every rem now inherits the user's preference.
+           Added a time-preview slider mapping 0–23 to the hour of day,
+           with a gradient track that previews the colour shift before the
+           page itself changes. Auto button returns to real local time.
+  SHIP   — berkshire-hathaway-redesign.html v1.1.
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, afternoon     2.3       Analysis + companion documents
+-------------------------------------------------------------------------------
+
+  ASK    — "Analyze his website (including the PDFs listed there) and
+           compare it to ours. Would Warren Buffett prefer a scrolling
+           site or a layered, paginated one? Make a comparison doc, keep
+           along the principles. I forgot the address earlier — put it in,
+           because contact = mail only. Incorporate the principles into
+           every doc; treat these as docs Buffett will actually read."
+  MOVE   — Fetched the live homepage and fifteen sub-pages; read webfraud
+           notice in full; extracted and read the 2024 shareholder letter
+           PDF (8,740 words, 14 named sections). Answered the scrolling
+           question: scrolling wins, grounded in the fact that Buffett's
+           letters run 8,700 words as continuous prose; hybrid model is
+           scrolling within a surface, sparing page routing between
+           surfaces. Wrote a comparison letter addressed to Mr. Buffett
+           directly, carrying 3555 Farnam Street as letterhead, setting
+           out four possible directions: Manila Folder, Annual Report
+           (what was built), Public Ledger, Owner's Manual. Started a
+           change log to preserve the sequence of versions.
+  SHIP   — berkshire-redesign-comparison.docx (v1.2, 9 pages);
+           berkshire-redesign-changelog.docx (v1.2, 4 pages).
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, late afternoon 2.4      Plain-text changelog + preservation
+-------------------------------------------------------------------------------
+
+  ASK    — "I need a plain-text version of the changelog since we're going
+           to be working on this for a while; this is a full-on product I
+           plan to move to production. After that, go with your next move,
+           and after that, the annotated letter."
+  MOVE   — Plain-text CHANGELOG.txt written as source of truth, with
+           editing rule (append-only) and a versioning rule documented
+           (integer = direction change, decimal = refinement). Preservation
+           items folded into the HTML: postal address as a standing block
+           in the footer (gold hairline on the left, labelled "Corporate
+           correspondence, by post"); copyright line rewritten to match
+           the live site's "© 1977–2026 … Reincorporated 1965."; fraud
+           notice reviewed for prominence and left in place; no modals,
+           newsletters, or trackers slipped in.
+  SHIP   — CHANGELOG.txt (v1.2); berkshire-hathaway-redesign.html v1.2-ish
+           (preservation changes not separately versioned).
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, late afternoon 2.5      Annotated letter
+-------------------------------------------------------------------------------
+
+  ASK    — (continued from 2.4) "...and after that the annotated letter."
+  MOVE   — New page at #letter-annotated. Desktop: two-column scholarly-
+           edition grid, 65ch body on the left, 36ch notes column in the
+           right gutter, with gold highlights and superscript numbers on
+           eight marked passages. Activating a mark raises the note with a
+           gold rule; Escape clears; click-outside clears. Eight editor's
+           notes cover operating earnings, the 19.8% book-value CAGR, the
+           $182B cash position as optionality, Dexter Shoe (the mistake-
+           inside-the-mistake), Pete Liegl & Forest River, Greg Abel's
+           career, Charlie Munger's role, and the low share turnover. One
+           inline 60-year milestone table. Toolbar toggle (aria-pressed)
+           switches annotations off to read the letter as originally
+           published. On screens below 1100 px, JS moves each note to sit
+           after its paragraph as an inline disclosure; marks carry an
+           underline-dash hint that they are tap-able. Home CTA and
+           shareholders-page item i updated to route here.
+  SHIP   — berkshire-hathaway-redesign.html v1.3 (~80 kB);
+           berkshire-redesign-changelog.docx v1.3;
+           CHANGELOG.txt v1.3 (v1.3 entry appended + backlog reworked).
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, evening       2.6       Rationale document, v2.0
+-------------------------------------------------------------------------------
+
+  ASK    — "Let's move forward to what's next." Chose, from a four-option
+           menu, to rewrite the stale v0.1 rationale as a v2.0 synthesis-
+           focused document.
+  MOVE   — Wrote berkshire-redesign-rationale.docx, 9 pages, in the house
+           typography. Eight numbered sections: the question (why
+           synthesise at all); what Apple brings; what the Owner's Manual
+           brings; where they agree; where they disagree and which governs
+           (Owner's Manual wins, on the reader, on ornament, and on time
+           horizon); what the synthesis produces (seven paired principles
+           as two-column tables); what the synthesis declines (a shortlist
+           of patterns refused on principle); a closing note on
+           inheritance. Same letterhead as the comparison letter, two
+           epigraphs, sign-off, colophon. Old v0.1 formally deprecated.
+  SHIP   — berkshire-redesign-rationale.docx (v2.0, 9 pages, 17.8 kB);
+           berkshire-redesign-changelog.docx v1.4 (v1.4 entry prepended +
+           state-of-deliverables updated);
+           CHANGELOG.txt v1.4.
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, evening       2.7       This thread log
+-------------------------------------------------------------------------------
+
+  ASK    — "Make a text log of this thread first, then let's move on to the
+           next item on the list. Every time we make a version change,
+           make sure to update this doc."
+  MOVE   — Wrote this file. Purpose, format, and editing rule set at the
+           top so later sessions can add to it without rewriting history.
+           Matches the aesthetic of CHANGELOG.txt (ASCII boxes, no bullets)
+           so the two sit together as a reading pair.
+  SHIP   — THREAD-LOG.txt (this file, v1.0).
+  NOTE   — From here on, every version bump of any deliverable gets one
+           entry in this file, in addition to its CHANGELOG.txt entry. The
+           changelog records artefacts; the thread log records decisions.
+
+
+-------------------------------------------------------------------------------
+  2026-04-19, night         2.8       How-this-site-works note (v1.5)
+-------------------------------------------------------------------------------
+
+  ASK    — (following 2.7, top of the backlog) The short "How this site
+           works" note on the Owner's Manual page.
+  MOVE   — Added an aside below the five Owner's Manual principles: thin
+           gold hairlines, cream wash, small gold-caps label ("A note on
+           this site"), display heading in Fraunces. Two paragraphs, no
+           bullets. The first names the four reader-facing controls by
+           their labels (text-size, theme buttons, time slider, annotation
+           toggle) and introduces each as a practical control rather than
+           a decorative one. The second paragraph confirms that none of
+           them are required, that the page remembers preferences if you
+           touch them, and that Escape clears any click-activated state.
+  SHIP   — berkshire-hathaway-redesign.html v1.5 (skipping v1.4, which
+           was a documentation-only revision of the rationale doc);
+           berkshire-redesign-changelog.docx v1.5 (v1.5 entry + state-of-
+           deliverables updated to list THREAD-LOG.txt);
+           CHANGELOG.txt v1.5 (v1.5 entry + backlog reduced from 3 to 2
+           items).
+  NOTE   — Versioning convention clarified as practice: the HTML mock and
+           the change-log docx stay in lockstep on major versions; a
+           documentation-only revision (like v1.4, rationale rewrite)
+           bumps the docx changelog but not the mock. The mock's version
+           number therefore skips when documentation moves alone.
+
+
+-------------------------------------------------------------------------------
+  2026-04-20, morning       2.9       Print stylesheet for the annotated letter
+-------------------------------------------------------------------------------
+
+  ASK    — "OK let let move forward with the print stylesheet."
+           (Picks up the first of two remaining backlog items from v1.5.)
+  MOVE   — Added an @media print block to berkshire-hathaway-redesign.html.
+           US Letter, 1.5" margins, Georgia 12/16 body, black ink on white
+           paper. Hid masthead, controls, nav, footer, the letter-page
+           toolbar, the mobile menu, the other routed .page sections, and
+           anything marked .screen-only. Collapsed the two-column al-grid
+           to a single column; stripped gold highlighting from the in-body
+           al-marks so only the superscript numeral remains. Moved the
+           marginalia to the back of the letter as endnotes under an
+           "Editor's notes" small-caps heading, with a hairline rule above.
+           Styled each note as a numbered hanging paragraph in Georgia 10pt
+           with a bold lead-in term. Kept the postscript and the mailing
+           address. Added beforeprint / afterprint JS handlers that force
+           annotations on, collect notes back to the aside in numeric
+           order, and set a printLock flag so the narrow-screen reflow
+           listener cannot re-inline the notes during Chromium's print
+           layout pass. After print, the previous reading state is
+           restored.
+  SHIP   — berkshire-hathaway-redesign.html v1.6 (print stylesheet added,
+           postscript lightly reworded for print with a screen-only
+           variant of "below" / "press the Annotations off button above");
+           berkshire-redesign-changelog.docx v1.6 (rebuilt with v1.6
+           entry); CHANGELOG.txt v1.6 (v1.6 entry appended; backlog
+           reduced from 2 items to 1); THREAD-LOG.txt v1.2 (this entry);
+           berkshire-annotated-letter-print-proof.pdf — a four-page
+           rendered proof of the print output, saved into the workspace
+           folder so the print behaviour can be inspected without running
+           a browser.
+  NOTE   — During verification an earlier draft forced a page-break
+           before the endnotes, which produced a trailing blank page in
+           Chromium's print pipeline. The break directive was removed in
+           favour of natural flow with a visible rule above the heading;
+           page count returned to four. Endnote typography was tightened
+           (10pt on 1.32 line-height, 0.32em between notes) so all eight
+           notes read as a single section rather than a list of bullets.
+
+
+-------------------------------------------------------------------------------
+  2026-04-20, afternoon     2.10      Plain-text companions to the docx set
+-------------------------------------------------------------------------------
+
+  ASK    — "I need a plain text of whatever doc are left."
+           (Picks up what CHANGELOG.txt hadn't covered. The change-log
+           had a plain-text source-of-truth file since v1.2; the three
+           prose documents did not.)
+  MOVE   — Read the three source build-scripts (build-principles.js,
+           build-comparison.js, build-rationale.js) and mirrored their
+           prose into three plain-text files in the workspace folder.
+           House style borrowed from CHANGELOG.txt and THREAD-LOG.txt:
+           === and --- rules for section heads, indented body prose,
+           paired quote attribution on its own line with an em-dash
+           prefix, no bullets. Pull-quotes from the docx versions
+           (gold-ruled blockquotes) rendered as indented stanzas in
+           quotation marks. Section sigils (§ I, § II…) preserved;
+           small-caps labels rendered in all-caps. Each file closes
+           with the same pilcrow and END OF DOCUMENT marker so the
+           three read as a typographic family in text as well as in
+           print.
+  SHIP   — principles.txt (companion to berkshire-design-principles.docx);
+           comparison.txt (companion to berkshire-redesign-comparison.docx);
+           rationale.txt (companion to berkshire-redesign-rationale.docx);
+           berkshire-redesign-changelog.docx v1.7 (v1.7 entry prepended,
+           state-of-deliverables updated to list the three .txt
+           companions and the matching build-rationale.js script);
+           CHANGELOG.txt v1.7;
+           THREAD-LOG.txt v1.3 (this entry).
+  NOTE   — Documentation-only revision. Per the rule set in 2.8, the
+           HTML mock and the print-proof PDF are unchanged (both stay
+           at v1.6). The backlog is reduced to one open item: the
+           combined mailing PDF of the four documents in reading
+           order.
+
+
+===============================================================================
+  OPEN ITEMS (as of 2.10)
+===============================================================================
+
+  One item remains on the backlog:
+
+    [ ] Combined PDF of the four documents for mailing: principles →
+        comparison → rationale → change log, in reading order. One file,
+        sized for a standard letter envelope. Ready to print and post.
+
+
+===============================================================================
+  END OF LOG
+===============================================================================
