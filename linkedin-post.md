@@ -33,8 +33,8 @@ What I designed toward:
 
 The whole project was a study in restraint as a design discipline. The hardest part wasn't deciding what to add. It was learning what to refuse, and writing down why, so a future revision can refuse it for the same reasons.
 
+Live demo: https://nessaisling-lab.github.io/Final-Berkshire-Hathaway-redesign/
 Loom walkthrough: https://www.loom.com/share/9787789f4a3a453883a8af9668629ab5
-
 Source on GitHub: https://github.com/nessaisling-lab/Final-Berkshire-Hathaway-redesign
 
 #UXDesign #UIDesign #ProductDesign #Typography #Accessibility #Figma #Pursuit
@@ -67,6 +67,7 @@ Specificity beats generality every time. "Modernize the site" produces a fintech
 
 The persona forced the decisions. The decisions made the design.
 
+Live demo: https://nessaisling-lab.github.io/Final-Berkshire-Hathaway-redesign/
 Loom walkthrough: https://www.loom.com/share/9787789f4a3a453883a8af9668629ab5
 Source on GitHub: https://github.com/nessaisling-lab/Final-Berkshire-Hathaway-redesign
 
@@ -91,8 +92,8 @@ The redesign:
 
 Design philosophy: Apple's HIG synthesized with Buffett's 1996 Owner's Manual. Where they disagree, the Owner's Manual wins.
 
+Live demo: https://nessaisling-lab.github.io/Final-Berkshire-Hathaway-redesign/
 Loom walkthrough: https://www.loom.com/share/9787789f4a3a453883a8af9668629ab5
-
 GitHub: https://github.com/nessaisling-lab/Final-Berkshire-Hathaway-redesign
 
 #UXDesign #ProductDesign #Figma #Accessibility #Pursuit
