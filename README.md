@@ -10,7 +10,9 @@ A redesign of `berkshirehathaway.com` grounded in the synthesis of Apple's Human
 
 ### Working mock
 
-- `berkshire-hathaway-redesign.html` — Single-file HTML mock. Six routed pages, no build step, ~80KB. Loads on a 2003 laptop. Open in any browser.
+**Live demo:** https://nessaisling-lab.github.io/Final-Berkshire-Hathaway-redesign/
+
+- `index.html` — Single-file HTML mock. Six routed pages, no build step, ~80KB. Loads on a 2003 laptop. Open in any browser, or visit the live demo above.
 - `berkshire-annotated-letter-print-proof.pdf` — Print proof of the annotated 2025 letter. Four US-letter pages.
 
 ### Design system (Figma spec)
@@ -85,12 +87,15 @@ Each pattern is named explicitly so a future revision can refuse it for the same
 
 ```bash
 # Just open the file in a browser.
-open berkshire-hathaway-redesign.html
+open index.html
 # Or on Windows:
-start berkshire-hathaway-redesign.html
+start index.html
 ```
 
 No server required. No npm install. No build.
+
+Or skip the clone entirely and visit the live demo:
+**https://nessaisling-lab.github.io/Final-Berkshire-Hathaway-redesign/**
 
 ---
 
